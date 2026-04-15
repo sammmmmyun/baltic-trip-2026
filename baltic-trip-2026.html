@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌊 波羅的海之旅 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1B3A5C;--blue:#2E6B9E;--gold:#D4911A;--gold-lt:#FFF8E7;
+  --bg:#F4F1EC;--card:#fff;--text:#1A1A2E;--text2:#666677;
+  --border:#E8E4DE;--green:#1E8A55;--red:#C0392B;
+  --r:14px;--sh:0 2px 10px rgba(27,58,92,.10);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Noto Sans KR','Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:480px;margin:0 auto;}
+/* HEADER */
+.hd{background:var(--navy);padding:18px 16px 0;position:sticky;top:0;z-index:100;}
+.hd-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.app-title{color:#fff;font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.2;}
+.app-sub{color:rgba(255,255,255,.6);font-size:11px;margin-top:2px;}
+.lang-sw{display:flex;background:rgba(255,255,255,.15);border-radius:20px;padding:3px;gap:2px;}
+.lb{background:none;border:none;color:rgba(255,255,255,.65);font-size:12px;font-weight:700;padding:4px 10px;border-radius:16px;cursor:pointer;transition:.15s;}
+.lb.on{background:#fff;color:var(--navy);}
+/* BOTTOM NAV */
+.bn{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom,0);}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px 9px;background:none;border:none;cursor:pointer;color:var(--text2);font-size:10px;font-weight:500;gap:3px;transition:.15s;}
+.nb.on{color:var(--navy);}
+.nb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+/* PAGE */
+.pg{display:none;}.pg.on{display:block;}
+.main{padding-bottom:80px;}
+/* DAY TABS */
+.dt-wrap{background:var(--navy);padding:0 12px 14px;overflow-x:auto;display:flex;gap:7px;scrollbar-width:none;}
+.dt-wrap::-webkit-scrollbar{display:none;}
+.dt{flex-shrink:0;background:rgba(255,255,255,.12);border:none;border-radius:20px;padding:6px 12px;cursor:pointer;text-align:center;transition:.15s;min-width:62px;}
+.dt.on{background:var(--gold);}
+.dt-n{color:#fff;font-size:12px;font-weight:800;display:block;}
+.dt-c{color:rgba(255,255,255,.75);font-size:9px;display:block;margin-top:1px;}
+.dt.on .dt-n,.dt.on .dt-c{color:var(--navy);}
+/* CITY BANNER */
+.cb{background:linear-gradient(135deg,var(--navy),var(--blue));padding:18px 16px;display:flex;align-items:center;gap:12px;}
+.cb-flag{font-size:32px;}
+.cb-name{color:#fff;font-size:20px;font-weight:900;letter-spacing:-.5px;}
+.cb-date{color:rgba(255,255,255,.65);font-size:11px;margin-top:2px;}
+.cb-theme{margin-left:auto;background:rgba(255,255,255,.18);color:#fff;font-size:10px;padding:4px 10px;border-radius:10px;font-weight:600;white-space:nowrap;}
+/* TRANSPORT */
+.tc{margin:12px 16px;background:linear-gradient(135deg,#145A32,var(--green));border-radius:var(--r);padding:13px 14px;}
+.tc-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.tc-emoji{font-size:26px;}
+.tc-route{color:#fff;font-size:15px;font-weight:800;}
+.tc-time{margin-left:auto;color:#90EEB5;font-size:18px;font-weight:900;}
+.tc-detail{color:rgba(255,255,255,.8);font-size:11px;line-height:1.5;}
+.tc-warn{background:rgba(255,255,100,.2);border-radius:8px;padding:6px 10px;margin-top:8px;color:#FFE97A;font-size:11px;font-weight:600;}
+/* TIMELINE */
+.sc{padding:4px 16px 0;}
+.sc-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin:14px 0 8px;}
+.tl{position:relative;padding-left:28px;}
+.tl::before{content:'';position:absolute;left:8px;top:10px;bottom:10px;width:2px;background:var(--border);border-radius:2px;}
+.ti{position:relative;margin-bottom:11px;}
+.td{position:absolute;left:-22px;top:8px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;background:#fff;border:2px solid var(--border);z-index:1;}
+.td.m{border-color:#F59E0B;}
+.td.a{border-color:var(--blue);}
+.td.e{border-color:#7C3AED;}
+.td.f{border-color:var(--green);}
+.td.c{border-color:#92400E;}
+.ac{background:#fff;border-radius:12px;padding:11px 13px;box-shadow:var(--sh);}
+.ac-time{font-size:10px;font-weight:600;color:var(--text2);margin-bottom:3px;}
+.ac-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:3px;line-height:1.3;}
+.ac-desc{font-size:12px;color:var(--text2);line-height:1.65;white-space:pre-line;}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;}
+.tag{font-size:10px;padding:2px 8px;border-radius:8px;font-weight:700;}
+.ts{background:#FEF3C7;color:#92400E;}
+.tp{background:#EDE9FE;color:#5B21B6;}
+.tf{background:#D1FAE5;color:#065F46;}
+.th{background:#FEE2E2;color:#991B1B;}
+.tv{background:#E0F2FE;color:#0369A1;}
+/* HOTEL CARD */
+.hc{margin:12px 16px;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);}
+.hc-hd{background:linear-gradient(135deg,var(--navy),var(--blue));padding:14px 16px;display:flex;align-items:center;gap:10px;}
+.hc-ico{font-size:28px;}
+.hc-name{color:#fff;font-size:15px;font-weight:800;}
+.hc-nights{color:rgba(255,255,255,.65);font-size:11px;margin-top:1px;}
+.hc-body{padding:12px 14px;}
+.hr{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+.hr:last-child{border-bottom:none;}
+.hr-ico{font-size:13px;flex-shrink:0;margin-top:1px;}
+.hr-lbl{font-size:10px;color:var(--text2);font-weight:700;width:52px;flex-shrink:0;}
+.hr-val{font-size:12px;color:var(--text);line-height:1.45;flex:1;}
+.confirmed-badge{display:inline-flex;align-items:center;gap:4px;background:#D1FAE5;color:#065F46;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;margin-top:8px;}
+.pending-badge{display:inline-flex;align-items:center;gap:4px;background:#FEF3C7;color:#92400E;font-size:10px;font-weight:800;padding:3px 9px;border-radius:8px;margin-top:8px;}
+/* NIGHT STAY */
+.ns{margin:6px 16px 0;background:var(--gold-lt);border:1px solid #F5D47A;border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:7px;}
+.ns-t{font-size:12px;color:#7A5010;font-weight:700;}
+/* TIPS */
+.ts-sec{margin:12px 16px;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);}
+.ts-hd{padding:13px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;}
+.ts-ico{font-size:20px;}
+.ts-ttl{font-size:15px;font-weight:800;}
+.ts-bd{padding:10px 14px;}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);}
+.trow:last-child{border-bottom:none;}
+.trow-l{font-size:12px;color:var(--text2);font-weight:500;}
+.trow-r{font-size:12px;color:var(--text);font-weight:700;text-align:right;max-width:58%;line-height:1.4;}
+/* HERO */
+.hero{background:linear-gradient(150deg,#0F2744,var(--blue));padding:22px 16px;text-align:center;}
+.hero-title{color:#fff;font-size:19px;font-weight:900;margin-bottom:3px;}
+.hero-dates{color:rgba(255,255,255,.7);font-size:12px;margin-bottom:16px;}
+.jflags{display:flex;align-items:center;justify-content:center;gap:6px;font-size:26px;margin-bottom:14px;}
+.jarr{color:rgba(255,255,255,.45);font-size:14px;}
+.cbar{display:flex;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;}
+.cbi{flex:1;padding:10px 4px;text-align:center;border-right:1px solid rgba(255,255,255,.12);}
+.cbi:last-child{border-right:none;}
+.cbi-name{color:#fff;font-size:11px;font-weight:700;display:block;margin-top:3px;}
+.cbi-n{color:rgba(255,255,255,.6);font-size:9px;}
+/* TRANSPORT SUMMARY */
+.tr-sum{margin:12px 16px;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);}
+.tr-hd{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.tr-ttl{font-size:14px;font-weight:800;}
+.tr-item{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;}
+.tr-item:last-child{border-bottom:none;}
+.tr-left{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:46px;}
+.tr-emo{font-size:22px;}
+.tr-date{font-size:9px;color:var(--text2);font-weight:700;text-align:center;}
+.tr-info{}
+.tr-route{font-size:13px;font-weight:800;}
+.tr-detail{font-size:11px;color:var(--text2);margin-top:2px;line-height:1.45;}
+.tr-time-badge{display:inline-block;background:var(--gold-lt);color:#7A4F00;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;margin-top:4px;}
+/* ANIM */
+.day-c{animation:fi .18s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+
+.ns-link{text-decoration:none;display:flex;cursor:pointer;}
+.ns-arr{margin-left:auto;font-size:13px;opacity:.8;}
+.map-btn{display:inline-flex;align-items:center;gap:3px;margin-top:5px;padding:3px 8px;background:#E8F1FA;color:#2E6B9E;border-radius:12px;font-size:11px;font-weight:600;text-decoration:none;border:1px solid #C0D8F0;}
+.map-btn:active{background:#C0D8F0;}
+.map-btn svg{width:11px;height:11px;flex-shrink:0;}
+
+.fd-city{margin-bottom:6px;}
+.fd-city-hd{font-size:15px;font-weight:900;color:var(--navy);padding:14px 16px 6px;letter-spacing:.3px;}
+.fd-card{background:#fff;margin:0 12px 10px;border-radius:14px;padding:12px 13px;box-shadow:0 1px 6px rgba(0,0,0,.07);}
+.fd-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:7px;}
+.fd-e{font-size:26px;flex-shrink:0;line-height:1;}
+.fd-info{flex:1;min-width:0;}
+.fd-name{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.fd-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.fd-price{font-size:11px;font-weight:700;color:var(--gold);background:#FFF8EC;padding:2px 7px;border-radius:8px;border:1px solid #F0DFB0;}
+.fd-rating{font-size:11px;font-weight:700;color:#E07B00;background:#FFF3E0;padding:2px 7px;border-radius:8px;border:1px solid #FFD999;}
+.fd-desc{font-size:12px;color:var(--text2);line-height:1.55;}
+
+
+
+.tc-maps{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.tc-map-btn{display:inline-flex;align-items:center;gap:3px;padding:4px 10px;background:#E8F1FA;color:#2E6B9E;border:1px solid #C0D8F0;border-radius:12px;font-size:11px;font-weight:700;text-decoration:none;}
+.tc-map-btn:active{background:#C0D8F0;}
+.tr-sta{color:var(--blue);text-decoration:none;font-weight:700;border-bottom:1px dashed var(--blue);}
+.fd-res{font-size:10px;font-weight:700;color:#92400E;background:#FEF3C7;padding:2px 7px;border-radius:8px;border:1px solid #FDE68A;white-space:nowrap;}
+.fd-map-btn{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--blue);font-size:10px;font-weight:700;text-decoration:none;padding:4px 6px;border-radius:10px;background:#E8F1FA;border:1px solid #C0D8F0;min-width:38px;}
+.fd-map-btn svg{width:16px;height:16px;}
+.fd-map-btn:active{background:#C0D8F0;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hd">
+  <div class="hd-top">
+    <div>
+      <div class="app-title" id="appTitle">🌊 波羅的海之旅 2026</div>
+      <div class="app-sub">Sammy × Michelle · Apr 16–26</div>
+    </div>
+    <div class="lang-sw">
+      <button class="lb on" onclick="setLang('zh')">中</button>
+      <button class="lb" onclick="setLang('en')">EN</button>
+      <button class="lb" onclick="setLang('ko')">한</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ITINERARY PAGE -->
+  <div class="pg on" id="pg-it">
+    <div class="dt-wrap" id="dayTabs"></div>
+    <div id="dayContent"></div>
+  </div>
+
+  <!-- HOTELS PAGE -->
+  <div class="pg" id="pg-ht">
+    <div id="hotelsContent"></div>
+  </div>
+
+  <!-- TIPS PAGE -->
+  <div class="pg" id="pg-tp">
+    <div id="tipsContent"></div>
+  </div>
+
+</div>
+
+<!-- FOOD PAGE -->
+  <div class="pg" id="pg-fd">
+    <div id="foodContent"></div>
+  </div>
+
+<!-- BOTTOM NAV -->
+<nav class="bn">
+  <button class="nb on" id="nb-it" onclick="setPage('it')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span id="nb-it-lbl">行程</span>
+  </button>
+  <button class="nb" id="nb-ht" onclick="setPage('ht')">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span id="nb-ht-lbl">住宿</span>
+  </button>
+  <button class="nb" id="nb-tp" onclick="setPage('tp')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span id="nb-tp-lbl">小貼士</span>
+  </button>
+  <button class="nb" id="nb-fd" onclick="setPage('fd')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="8"/><line x1="10" y1="2" x2="10" y2="8"/><line x1="14" y1="2" x2="14" y2="8"/></svg>
+    <span id="nb-fd-lbl">美食</span>
+  </button>
+</nav>
+
+<script>
+// ─── LANGUAGE ───────────────────────────────────────────────
+let lang = 'zh';
+let day = 0;
+let page = 'it';
+
+const t = o => {
+  if (!o) return '';
+  if (typeof o === 'string') return o;
+  return o[lang] || o.zh || o.en || '';
+};
+
+// ─── DATA ────────────────────────────────────────────────────
+const HOTELS = [
+  {
+    name:'Panorama Hotel',
+    city:{zh:'維爾紐斯',en:'Vilnius',ko:'빌뉴스'},
+    nights:{zh:'4/16–4/18（2晚）',en:'Apr 16–18 (2 nights)',ko:'4/16–18 (2박)'},
+    addr:'Sodu str.14, Vilnius Old Town, LT-01313',
+    mapUrl:'https://www.google.com/maps/search/?api=1&query=Panorama+Hotel+Vilnius+Sodu+str+14',
+    room:{zh:'Superior Twin（含早餐）',en:'Superior Twin (incl. breakfast)',ko:'슈페리어 트윈 (조식 포함)'},
+    ci:'15:00', co:'12:00',
+    booking:'Agoda #648863979',
+    incl:{zh:'免費 WiFi ＋ 含早餐',en:'Free WiFi + Breakfast included',ko:'무료 WiFi + 조식 포함'},
+    note:{zh:'以 MICHELLE PARK 名義預訂',en:'Booked under MICHELLE PARK',ko:'MICHELLE PARK 명의로 예약'},
+    ok:true
+  },
+  {
+    name:'Pullman Riga Old Town',
+    city:{zh:'里加',en:'Riga',ko:'리가'},
+    nights:{zh:'4/18–4/20（2晚）',en:'Apr 18–20 (2 nights)',ko:'4/18–20 (2박)'},
+    addr:'Jekaba Iela 24, LV-1050 Riga, Latvia',
+    mapUrl:'https://www.google.com/maps/search/?api=1&query=Pullman+Riga+Old+Town+Jekaba+24',
+    room:{zh:'Superior Room，2 張單人床',en:'Superior Room, 2 Single Beds',ko:'슈페리어 룸, 싱글 베드 2개'},
+    ci:'15:00', co:'12:00',
+    booking:{zh:'Accor #QHGDGZPS · €178.20',en:'Accor #QHGDGZPS · €178.20',ko:'Accor #QHGDGZPS · €178.20'},
+    incl:{zh:'免費 WiFi',en:'Free WiFi',ko:'무료 WiFi'},
+    note:{zh:'近國會大廈，汽車進入受限，建議步行或計程車',en:'Near Parliament, limited car access — walk or taxi recommended',ko:'국회의사당 근처, 차량 진입 제한 — 도보 또는 택시 권장'},
+    ok:true
+  },
+  {
+    name:'Citybox Tallinn City Center',
+    city:{zh:'塔林',en:'Tallinn',ko:'탈린'},
+    nights:{zh:'4/20–4/22（2晚）',en:'Apr 20–22 (2 nights)',ko:'4/20–22 (2박)'},
+    addr:'Laeva 1, Tallinn, Estonia 10151',
+    mapUrl:'https://www.google.com/maps/search/?api=1&query=Citybox+Tallinn+City+Center+Laeva+1',
+    room:{zh:'已確認',en:'Confirmed',ko:'확인 완료'},
+    ci:'15:00', co:'12:00',
+    booking:'Booking.com #6182730836 · €97.20 已付',
+    incl:{zh:'免費 WiFi',en:'Free WiFi',ko:'무료 WiFi'},
+    note:{zh:'塔林市中心，靠近舊城區和 Viru Gate，步行即可',en:'Tallinn city center, walking distance to Old Town and Viru Gate',ko:'탈린 시내 중심, 구시가지와 Viru Gate까지 도보'},
+    ok:true
+  },
+  {
+    name:'Hostel Diana Park',
+    city:{zh:'赫爾辛基',en:'Helsinki',ko:'헬싱키'},
+    nights:{zh:'4/22–4/26（4晚）',en:'Apr 22–26 (4 nights)',ko:'4/22–26 (4박)'},
+    addr:'Uudenmaankatu 9, Helsinki, Finland 00120',
+    mapUrl:'https://www.google.com/maps/search/?api=1&query=Hostel+Diana+Park+Helsinki+Uudenmaankatu+9',
+    room:{zh:'已確認',en:'Confirmed',ko:'확인 완료'},
+    ci:'15:00', co:'12:00',
+    booking:'Booking.com #5427512984 · €211.50 已付',
+    incl:{zh:'免費 WiFi',en:'Free WiFi',ko:'무료 WiFi'},
+    note:{zh:'赫爾辛基市中心，靠近 Senate Square 和 Design District，步行皆可',en:'Helsinki city center, near Senate Square and Design District, all walkable',ko:'헬싱키 시내 중심, Senate Square와 Design District 근처, 모두 도보'},
+    ok:true
+  }
+];
+
+const DAYS = [
+  // ── D1 Apr 16 Vilnius arrival ──
+  {
+    date:{zh:'4/16 週三',en:'Apr 16 Wed',ko:'4/16 수'},
+    city:{zh:'維爾紐斯',en:'Vilnius',ko:'빌뉴스'},
+    flag:'🇱🇹',
+    hotel:0,
+    theme:{zh:'夜間氛圍路線',en:'Night Vibes Route',ko:'야간 분위기 코스'},
+    trans:null,
+    items:[
+      {t:'20:00',cls:'m',e:'✈️',
+       title:{zh:'抵達維爾紐斯，入住飯店',en:'Arrive Vilnius · Check In',ko:'빌뉴스 도착 · 체크인'},
+       desc:{zh:'入住 Panorama Hotel，Sodu str.14 舊城區。預計抵達 20:00–21:00。',en:'Check in at Panorama Hotel, Sodu str.14 Old Town. Expected arrival 20:00–21:00.',ko:'Panorama Hotel 체크인, Sodu str.14 구시가지. 예상 도착 20:00–21:00.'},
+       tags:[]},
+      {t:'21:00',cls:'e',e:'🌙',
+       title:{zh:'夜間散步路線',en:'Night Stroll Route',ko:'야간 산책 코스'},
+       desc:{zh:'Cathedral Square → Pilies Street → Town Hall Square → Literatų Street\n安靜安全，夜燈美極了。人潮不多，氣氛絕佳。',en:'Cathedral Square → Pilies Street → Town Hall Square → Literatų Street\nQuiet, safe, gorgeous lighting at night.',ko:'대성당 광장 → 필리에스 거리 → 시청 광장 → 리테라투 거리\n조용하고 안전하며 야경이 아름다워요.'},
+       tags:[{l:{zh:'夜景必去',en:'Night Views',ko:'야경 필수'},c:'ts'},{l:{zh:'拍照',en:'Photo Spot',ko:'포토스팟'},c:'tp'}]},
+      {t:'21:30',cls:'e',e:'🎨',
+       title:{zh:'Užupis 藝術區夜遊 ⭐',en:'Užupis Art District Night Walk ⭐',ko:'Užupis 예술 구역 야간 탐방 ⭐'},
+       desc:{zh:'歐洲最有氛圍的藝術家社區。牆上貼著手寫憲法，夜晚特別神秘。Angel of Užupis 雕像。',en:'Europe\'s most atmospheric artists\' commune. Handwritten constitution on the walls — magical at night.',ko:'유럽에서 가장 분위기 있는 예술가 마을. 벽에 손으로 쓴 헌법, 밤엔 더욱 신비로워요.'},
+       tags:[{l:{zh:'隱藏景點',en:'Hidden Gem',ko:'숨은 명소'},c:'th'},{l:{zh:'氛圍感',en:'Vibe',ko:'분위기'},c:'tv'}]},
+      {t:'22:00',cls:'f',e:'🍽️',
+       title:{zh:'晚餐推薦',en:'Dinner Options',ko:'저녁 식사 추천'},
+       desc:{zh:'① Etno Dvaras — 立陶宛傳統料理首選，必點 Cepelinai 馬鈴薯餃\n② Šnekutis 🍺 — 在地酒館，氛圍超棒\n③ Džiaugsmas ✨ — 米其林等級質感餐廳',en:'① Etno Dvaras — Best Lithuanian intro, try Cepelinai potato dumplings\n② Šnekutis 🍺 — Local pub with great atmosphere\n③ Džiaugsmas ✨ — Michelin-level fine dining',ko:'① Etno Dvaras — 리투아니아 전통 요리 입문, 체펠리나이 필수\n② Šnekutis 🍺 — 현지 펍, 분위기 최고\n③ Džiaugsmas ✨ — 미슐랭급 파인다이닝'},
+       tags:[{l:{zh:'在地美食',en:'Local Food',ko:'현지 맛집'},c:'tf'}]}
+    ]
+  },
+  // ── D2 Apr 17 Vilnius full day ──
+  {
+    date:{zh:'4/17 週四',en:'Apr 17 Thu',ko:'4/17 목'},
+    city:{zh:'維爾紐斯',en:'Vilnius',ko:'빌뉴스'},
+    flag:'🇱🇹',
+    hotel:0,
+    theme:{zh:'全日精華遊',en:'Full Day Highlights',ko:'하루 전일 투어'},
+    trans:null,
+    items:[
+      {t:'09:00',cls:'m',e:'🏰',
+       title:{zh:'Gediminas Tower 格季米納斯塔',en:'Gediminas Tower',ko:'게디미나스 탑'},
+       desc:{zh:'維爾紐斯的象徵，登頂俯瞰整個舊城全景。開放 09:00–21:00，票價約 €7。',en:'Symbol of Vilnius. Climb for panoramic Old Town views. Open 09:00–21:00, ~€7.',ko:'빌뉴스의 상징. 꼭대기에서 구시가지 전경 감상. 운영 09:00–21:00, 약 €7.'},
+       tags:[{l:{zh:'必去',en:'Must Visit',ko:'필수 방문'},c:'ts'},{l:{zh:'全景展望',en:'Panorama',ko:'파노라마'},c:'tp'}]},
+      {t:'10:00',cls:'m',e:'⛰️',
+       title:{zh:'Three Crosses Hill 三十字架山 ⭐',en:'Three Crosses Hill ⭐',ko:'세 개의 십자가 언덕 ⭐'},
+       desc:{zh:'很多人認為景色比 Gediminas 更震撼！城市＋森林＋紅屋頂全景，拍照超美。強烈推薦！',en:'Many find this view even more breathtaking! City + forest + red rooftop panorama. Highly recommended!',ko:'게디미나스 탑보다 더 장엄하다는 사람도 많아요! 도시+숲+붉은 지붕 전경. 강력 추천!'},
+       tags:[{l:{zh:'人生美照',en:'Epic Photos',ko:'인생 사진'},c:'tp'},{l:{zh:'隱藏景點',en:'Hidden Gem',ko:'숨은 명소'},c:'th'}]},
+      {t:'12:30',cls:'f',e:'🦌',
+       title:{zh:'午餐',en:'Lunch',ko:'점심 식사'},
+       desc:{zh:'① Lokys 🐻 — 中世紀風格人氣餐廳，供應野味料理\n② Ertlio Namas — 立陶宛歷史料理餐廳（強推！）',en:'① Lokys 🐻 — Medieval-style restaurant, game meat dishes\n② Ertlio Namas — Lithuanian historic cuisine (highly recommended!)',ko:'① Lokys 🐻 — 중세풍 인기 레스토랑, 야생 고기 요리\n② Ertlio Namas — 리투아니아 역사 요리 레스토랑 (강력 추천!)'},
+       tags:[{l:{zh:'特色餐廳',en:'Unique Dining',ko:'특색 레스토랑'},c:'tf'}]},
+      {t:'14:00',cls:'a',e:'🎨',
+       title:{zh:'Užupis 烏茲皮斯藝術區',en:'Užupis Art Republic',ko:'Užupis 예술 공화국'},
+       desc:{zh:'自稱獨立共和國的藝術家村！Angel of Užupis 雕像、小巷壁畫、沿 Vilnelė 河畔散步。充滿波希米亞氛圍。',en:'A self-proclaimed republic of artists! Angel statue, alley murals, riverside walk along Vilnelė. Pure bohemian spirit.',ko:'스스로를 독립 공화국이라 선언한 예술가 마을! 천사 조각상, 골목 벽화, Vilnelė 강변 산책. 순수 보헤미안 감성.'},
+       tags:[{l:{zh:'氛圍感',en:'Bohemian Vibes',ko:'보헤미안 감성'},c:'tv'},{l:{zh:'Vlog 必拍',en:'Vlog Spot',ko:'브이로그 명소'},c:'tp'}]},
+      {t:'16:30',cls:'c',e:'☕',
+       title:{zh:'咖啡廳時間',en:'Coffee Break',ko:'카페 타임'},
+       desc:{zh:'① Backstage Café — 氣氛超好，藏在小巷裡\n② StrangeLove Coffee — 潮流設計感，咖啡品質一流',en:'① Backstage Café — Great vibe, tucked in an alley\n② StrangeLove Coffee — Trendy design-forward specialty coffee',ko:'① Backstage Café — 분위기 최고, 골목에 숨어있는 카페\n② StrangeLove Coffee — 트렌디 디자인, 스페셜티 커피'},
+       tags:[{l:{zh:'質感咖啡',en:'Specialty Coffee',ko:'스페셜티 커피'},c:'tf'}]},
+      {t:'19:00',cls:'e',e:'🍷',
+       title:{zh:'晚餐',en:'Dinner',ko:'저녁 식사'},
+       desc:{zh:'① Amandus 🍷 — 約會感最強，氛圍絕佳\n② 14Horses — 年輕人現在最愛的餐廳',en:'① Amandus 🍷 — Most romantic atmosphere\n② 14Horses — Currently the hottest among young locals',ko:'① Amandus 🍷 — 가장 로맨틱한 분위기\n② 14Horses — 요즘 젊은이들이 가장 좋아하는 레스토랑'},
+       tags:[{l:{zh:'氛圍餐廳',en:'Vibe Dining',ko:'분위기 레스토랑'},c:'tv'}]}
+    ]
+  },
+  // ── D3 Apr 18 Vilnius→Riga ──
+  {
+    date:{zh:'4/18 週五',en:'Apr 18 Fri',ko:'4/18 금'},
+    city:{zh:'維爾紐斯 → 里加',en:'Vilnius → Riga',ko:'빌뉴스 → 리가'},
+    flag:'🚂',
+    hotel:1,
+    theme:{zh:'火車移動＋里加初探',en:'Train Day + Riga Arrival',ko:'기차 이동 + 리가 도착'},
+    trans:{
+      e:'🚂',
+      route:{zh:'維爾紐斯 → 里加',en:'Vilnius → Riga',ko:'빌뉴스 → 리가'},
+      depMap:'https://www.google.com/maps/search/?api=1&query=Vilnius+train+station+Geležinkelio',
+      arrMap:'https://www.google.com/maps/search/?api=1&query=Riga+train+station+Stacijas+laukums',
+      det:{zh:'LTG Link 火車 889/890 · 2號車廂 · Sammy 座90 / Michelle 座79',en:'LTG Link Train 889/890 · Coach 2 · Sammy Seat 90 / Michelle Seat 79',ko:'LTG Link 기차 889/890 · 2호 객차 · Sammy 좌석90 / Michelle 좌석79'},
+      time:'07:03 → 11:34',
+      warn:{zh:'⚠️ 早班車！請提前退房或寄放行李',en:'⚠️ Early train! Check out or store luggage in advance',ko:'⚠️ 이른 기차! 미리 체크아웃하거나 짐 보관 필요'}
+    },
+    items:[
+      {t:'06:30',cls:'m',e:'🧳',
+       title:{zh:'退房，前往維爾紐斯火車站',en:'Check Out → Vilnius Train Station',ko:'체크아웃 → 빌뉴스 기차역'},
+       desc:{zh:'Panorama Hotel 至維爾紐斯中央火車站步行約 10 分鐘。',en:'Panorama Hotel to Vilnius Central Station is ~10 min walk.',ko:'Panorama Hotel에서 빌뉴스 중앙역까지 도보 약 10분.'},
+       tags:[]},
+      {t:'07:03',cls:'m',e:'🚂',
+       title:{zh:'火車出發 — Train 889/890',en:'Train Departs — 889/890',ko:'기차 출발 — 889/890'},
+       desc:{zh:'2號車廂 · Sammy 座位 90 · Michelle 座位 79\n車程約 4.5 小時，欣賞沿途波羅的海鄉村風光。',en:'Coach 2 · Sammy Seat 90 · Michelle Seat 79\n~4.5 hrs through beautiful Baltic countryside.',ko:'2호 객차 · Sammy 좌석 90 · Michelle 좌석 79\n약 4.5시간, 발트해 시골 풍경 감상.'},
+       tags:[{l:{zh:'✅ 已確認',en:'✅ Confirmed',ko:'✅ 확인'},c:'tf'}]},
+      {t:'11:34',cls:'a',e:'🇱🇻',
+       title:{zh:'抵達里加中央車站',en:'Arrive Riga Central Station',ko:'리가 중앙역 도착'},
+       desc:{zh:'Pullman 15:00 才能入住，可先寄放行李，前往舊城探索！',en:'Pullman check-in from 15:00 — store luggage and explore the Old Town first!',ko:'Pullman 체크인은 15:00부터 — 짐 보관 후 구시가지 탐방 시작!'},
+       tags:[]},
+      {t:'12:00',cls:'a',e:'🏛️',
+       title:{zh:'里加舊城初探',en:'Riga Old Town First Look',ko:'리가 구시가지 첫 탐방'},
+       desc:{zh:'House of Blackheads → St. Peter\'s Church 展望台 ⭐（里加最佳全景！）→ Dome Square → Swedish Gate',en:'House of Blackheads → St. Peter\'s Church Tower ⭐ (Best Riga panorama!) → Dome Square → Swedish Gate',ko:'블랙헤드 하우스 → 성 베드로 교회 전망대 ⭐ (리가 최고 전망!) → 돔 광장 → 스웨덴 게이트'},
+       tags:[{l:{zh:'全景必登',en:'Panorama Tower',ko:'전망대 필수'},c:'ts'}]},
+      {t:'15:00',cls:'a',e:'🏨',
+       title:{zh:'入住 Pullman Riga Old Town',en:'Check In — Pullman Riga Old Town',ko:'체크인 — Pullman Riga Old Town'},
+       desc:{zh:'Jekaba Iela 24 · 近國會大廈 · Superior Twin',en:'Jekaba Iela 24 · Near Parliament · Superior Twin',ko:'Jekaba Iela 24 · 국회의사당 근처 · 슈페리어 트윈'},
+       tags:[{l:{zh:'已預訂付款',en:'Paid & Confirmed',ko:'결제 완료'},c:'tf'}]},
+      {t:'19:00',cls:'e',e:'🍺',
+       title:{zh:'晚餐',en:'Dinner',ko:'저녁 식사'},
+       desc:{zh:'① Folkklubs Ala Pagrabs 🍺 — 必吃！在地氛圍超強\n② Rozengrāls 🕯️ — 中世紀地下餐廳，體驗超值\n③ Milda — 拉脫維亞傳統料理升級版',en:'① Folkklubs Ala Pagrabs 🍺 — Must eat! Authentically local\n② Rozengrāls 🕯️ — Medieval underground restaurant, worth it\n③ Milda — Elevated Latvian cuisine',ko:'① Folkklubs Ala Pagrabs 🍺 — 꼭 먹어야! 진짜 현지 감성\n② Rozengrāls 🕯️ — 중세 지하 레스토랑, 경험 가치 있음\n③ Milda — 업그레이드된 라트비아 전통 요리'},
+       tags:[{l:{zh:'在地必吃',en:'Must-Try',ko:'현지 필수'},c:'tf'}]}
+    ]
+  },
+  // ── D4 Apr 19 Riga full day ──
+  {
+    date:{zh:'4/19 週六',en:'Apr 19 Sat',ko:'4/19 토'},
+    city:{zh:'里加',en:'Riga',ko:'리가'},
+    flag:'🇱🇻',
+    hotel:1,
+    theme:{zh:'市場＋新藝術建築',en:'Market + Art Nouveau',ko:'시장 + 아르누보 건축'},
+    trans:null,
+    items:[
+      {t:'09:00',cls:'m',e:'🏗️',
+       title:{zh:'Riga Central Market ⭐⭐⭐ 中央市場',en:'Riga Central Market ⭐⭐⭐',ko:'리가 중앙 시장 ⭐⭐⭐'},
+       desc:{zh:'歐洲最大市場之一，飛機棚建築群！\n必買：燻魚 · 黑麥麵包 · 蜂蜜 · 起司\n氛圍感超強，真正的在地體驗。',en:'One of Europe\'s largest markets in converted airship hangars!\nMust buy: smoked fish · rye bread · honey · cheese\nAuthentic local experience.',ko:'유럽 최대 규모 시장 중 하나, 격납고 건축물!\n꼭 사야 할 것: 훈제 생선 · 호밀빵 · 꿀 · 치즈\n진정한 현지 체험.'},
+       tags:[{l:{zh:'絕對必去',en:'Absolute Must',ko:'절대 필수'},c:'ts'},{l:{zh:'在地體驗',en:'Local Exp',ko:'현지 체험'},c:'tv'}]},
+      {t:'11:00',cls:'a',e:'🏛️',
+       title:{zh:'Alberta iela 新藝術建築街 ⭐',en:'Alberta iela — Art Nouveau Street ⭐',ko:'Alberta iela — 아르누보 거리 ⭐'},
+       desc:{zh:'里加真正的精華區！世界密度最高的新藝術風格建築群，拍照美到不行。可加碼參觀 Art Nouveau Museum（€10）。',en:'The real gem of Riga! World\'s highest density of Art Nouveau buildings. Add the Art Nouveau Museum (€10) for architecture fans.',ko:'리가의 진짜 하이라이트! 세계 최고 밀도의 아르누보 건축군. 건축 마니아라면 아르누보 박물관도 추가 (€10).'},
+       tags:[{l:{zh:'Vlog 必拍',en:'Vlog Essential',ko:'브이로그 필수'},c:'tp'},{l:{zh:'建築精華',en:'Architecture',ko:'건축 명소'},c:'ts'}]},
+      {t:'13:00',cls:'a',e:'🕊️',
+       title:{zh:'Bastejkalna Park ＋ 自由紀念碑',en:'Bastejkalna Park + Freedom Monument',ko:'Bastejkalna 공원 + 자유 기념비'},
+       desc:{zh:'市中心公園散步超舒服。Freedom Monument 是里加的精神地標。',en:'A lovely city centre park stroll. The Freedom Monument is Riga\'s spiritual landmark.',ko:'도심 공원 산책 최고. 자유 기념비는 리가의 정신적 랜드마크.'},
+       tags:[]},
+      {t:'15:00',cls:'c',e:'☕',
+       title:{zh:'咖啡廳',en:'Coffee Break',ko:'카페 타임'},
+       desc:{zh:'① Rocket Bean Roastery 🚀 — 咖啡愛好者必去！精品咖啡\n② Parunāsim — 在地感十足的小咖啡廳',en:'① Rocket Bean Roastery 🚀 — Coffee lovers\' pilgrimage site!\n② Parunāsim — Super local, cosy feel',ko:'① Rocket Bean Roastery 🚀 — 커피 애호가 필수 순례지!\n② Parunāsim — 현지 감성 가득한 아늑한 카페'},
+       tags:[{l:{zh:'精品咖啡',en:'Specialty Coffee',ko:'스페셜티 커피'},c:'tf'}]},
+      {t:'19:00',cls:'e',e:'🦪',
+       title:{zh:'晚餐升級版',en:'Dinner — Upgraded',ko:'저녁 식사 — 업그레이드'},
+       desc:{zh:'① Barents 🦪 — 里加高級海鮮餐廳\n② Ferma — 現代拉脫維亞料理\n③ 3 Pavāru Restorāns — 名廚餐廳，氛圍一流',en:'① Barents 🦪 — Riga\'s premier seafood restaurant\n② Ferma — Modern Latvian cuisine\n③ 3 Pavāru Restorāns — Celebrity chef, top atmosphere',ko:'① Barents 🦪 — 리가 최고급 해산물 레스토랑\n② Ferma — 현대 라트비아 요리\n③ 3 Pavāru Restorāns — 유명 셰프 레스토랑, 분위기 최고'},
+       tags:[{l:{zh:'升級晚餐',en:'Fine Dining',ko:'파인다이닝'},c:'tv'}]}
+    ]
+  },
+  // ── D5 Apr 20 Riga→Tallinn ──
+  {
+    date:{zh:'4/20 週日',en:'Apr 20 Sun',ko:'4/20 일'},
+    city:{zh:'里加 → 塔林',en:'Riga → Tallinn',ko:'리가 → 탈린'},
+    flag:'🚌',
+    hotel:2,
+    theme:{zh:'巴士移動＋塔林童話夜景',en:'Bus Day + Tallinn Fairy Tale',ko:'버스 이동 + 탈린 동화 야경'},
+    trans:{
+      e:'🚌',
+      route:{zh:'里加 → 塔林',en:'Riga → Tallinn',ko:'리가 → 탈린'},
+      depMap:'https://www.google.com/maps/search/?api=1&query=Riga+International+Bus+Station+Pragas+1',
+      arrMap:'https://www.google.com/maps/search/?api=1&query=Tallinn+Bus+Station+Lastekodu+46',
+      det:{zh:'Lux Express 14號線 · 月台 1 · Sammy 座5 / Michelle 座6',en:'Lux Express Bus Line 14 · Platform 1 · Sammy Seat 5 / Michelle Seat 6',ko:'Lux Express 14번 노선 · 1번 플랫폼 · Sammy 좌석5 / Michelle 좌석6'},
+      time:'15:00 → 19:35',
+      warn:{zh:'⚠️ 里加客運站（Prāgas iela 1），非中央火車站！',en:'⚠️ Riga COACH STATION (Prāgas iela 1) — NOT the Central Train Station!',ko:'⚠️ 리가 버스 터미널 (Prāgas iela 1) — 중앙 기차역이 아님!'}
+    },
+    items:[
+      {t:'09:00',cls:'m',e:'🛍️',
+       title:{zh:'最後購物＋紀念品',en:'Last Shopping + Souvenirs',ko:'마지막 쇼핑 + 기념품'},
+       desc:{zh:'Riga Black Balsam（黑香草酒）是里加最出名的手信！舊城小店逛逛。',en:'Riga Black Balsam is the most famous souvenir! Stroll through Old Town shops.',ko:'Riga Black Balsam은 리가 최고 기념품! 구시가지 작은 상점들 구경.'},
+       tags:[{l:{zh:'必買！',en:'Must Buy!',ko:'필수 구매!'},c:'ts'}]},
+      {t:'12:00',cls:'f',e:'🍽️',
+       title:{zh:'午餐',en:'Lunch',ko:'점심 식사'},
+       desc:{zh:'① LIDO 🍽️ — 高 CP 值自助餐，立陶宛傳統菜一網打盡\n② Burzma Food Hall — 時尚美食廣場',en:'① LIDO 🍽️ — Best value Latvian buffet, try everything\n② Burzma Food Hall — Trendy food court',ko:'① LIDO 🍽️ — 가성비 최고 라트비아 뷔페\n② Burzma Food Hall — 트렌디 푸드홀'},
+       tags:[{l:{zh:'高 CP 值',en:'Great Value',ko:'가성비'},c:'tf'}]},
+      {t:'13:30',cls:'a',e:'🧳',
+       title:{zh:'前往里加客運站',en:'Head to Riga Coach Station',ko:'리가 버스 터미널로 출발'},
+       desc:{zh:'Prāgas iela 1（距市中心約 1.5 公里），建議打計程車，別搞錯是客運站不是火車站！',en:'Prāgas iela 1 (~1.5km from center). Take a taxi. It\'s the COACH station, not the train station!',ko:'Prāgas iela 1 (시내에서 약 1.5km). 택시 이용 권장. 버스 터미널이지 기차역이 아님!'},
+       tags:[{l:{zh:'注意！',en:'Attention!',ko:'주의!'},c:'th'}]},
+      {t:'15:00',cls:'a',e:'🚌',
+       title:{zh:'Lux Express 巴士出發',en:'Lux Express Bus Departs',ko:'Lux Express 버스 출발'},
+       desc:{zh:'月台 1 · Sammy 座位 5 · Michelle 座位 6\n車程約 4.5 小時，車內有 WiFi 和咖啡。',en:'Platform 1 · Sammy Seat 5 · Michelle Seat 6\n~4.5 hrs with free WiFi and coffee onboard.',ko:'1번 플랫폼 · Sammy 좌석 5 · Michelle 좌석 6\n약 4.5시간, 차내 무료 WiFi 및 커피 제공.'},
+       tags:[{l:{zh:'✅ 已確認',en:'✅ Confirmed',ko:'✅ 확인'},c:'tf'}]},
+      {t:'19:35',cls:'e',e:'🇪🇪',
+       title:{zh:'抵達塔林客運站',en:'Arrive Tallinn Coach Station',ko:'탈린 버스 터미널 도착'},
+       desc:{zh:'入住飯店後立刻出門！塔林夜晚像童話世界，一定要夜遊。',en:'Check in and head straight out! Tallinn at night is pure fairy tale.',ko:'체크인 후 바로 나가세요! 탈린의 밤은 동화 그 자체.'},
+       tags:[]},
+      {t:'21:00',cls:'e',e:'🌙',
+       title:{zh:'塔林夜遊路線',en:'Tallinn Night Stroll',ko:'탈린 야간 산책'},
+       desc:{zh:'Viru Gate → Town Hall Square → 中世紀小巷 → Toompea 山丘下方\n石板路＋燭光＋古城牆，美到窒息！',en:'Viru Gate → Town Hall Square → Medieval alleys → Base of Toompea Hill\nCobblestones + candlelight + ancient walls = breathtaking!',ko:'Viru Gate → 시청 광장 → 중세 골목 → Toompea 언덕 아래\n돌바닥+촛불+성벽 = 숨막히는 아름다움!'},
+       tags:[{l:{zh:'童話夜景',en:'Fairy Tale',ko:'동화 야경'},c:'tp'},{l:{zh:'必去！',en:'Must Do!',ko:'필수!'},c:'ts'}]},
+      {t:'22:00',cls:'f',e:'🏰',
+       title:{zh:'晚餐',en:'Dinner',ko:'저녁 식사'},
+       desc:{zh:'① Olde Hansa 🏰 — 中世紀主題餐廳，必吃！\n② III Draakon — 中世紀小吃店，很有趣',en:'① Olde Hansa 🏰 — Medieval themed restaurant, unmissable!\n② III Draakon — Fun medieval snack spot',ko:'① Olde Hansa 🏰 — 중세 테마 레스토랑, 꼭 가야 해!\n② III Draakon — 재미있는 중세 스낵 가게'},
+       tags:[{l:{zh:'中世紀體驗',en:'Medieval',ko:'중세 체험'},c:'tf'}]}
+    ]
+  },
+  // ── D6 Apr 21 Tallinn full day ──
+  {
+    date:{zh:'4/21 週一',en:'Apr 21 Mon',ko:'4/21 월'},
+    city:{zh:'塔林',en:'Tallinn',ko:'탈린'},
+    flag:'🇪🇪',
+    hotel:2,
+    theme:{zh:'全日精華＋文青探索',en:'Full Day + Creative Districts',ko:'하루 전일 + 힙스터 탐방'},
+    trans:null,
+    items:[
+      {t:'09:00',cls:'m',e:'⛪',
+       title:{zh:'Toompea Hill 托姆皮亞山 ⭐⭐⭐',en:'Toompea Hill ⭐⭐⭐',ko:'Toompea 언덕 ⭐⭐⭐'},
+       desc:{zh:'塔林最具代表性的景色！\n· Kohtuotsa Viewing Platform — 明信片角度，人生美照爆發地\n· Alexander Nevsky Cathedral — 拜占庭風格大教堂',en:'Tallinn\'s most iconic views!\n· Kohtuotsa Platform — Postcard angle, ultimate photo spot\n· Alexander Nevsky Cathedral — Byzantine masterpiece',ko:'탈린 최고의 경치!\n· Kohtuotsa 전망대 — 엽서 각도, 인생 사진 성지\n· 알렉산더 넵스키 대성당 — 비잔틴 양식의 걸작'},
+       tags:[{l:{zh:'人生美照',en:'Epic Photos',ko:'인생 사진'},c:'tp'},{l:{zh:'絕對必去',en:'Absolute Must',ko:'절대 필수'},c:'ts'}]},
+      {t:'11:00',cls:'m',e:'🏘️',
+       title:{zh:'下城舊城漫遊',en:'Lower Old Town Wander',ko:'하부 구시가지 탐방'},
+       desc:{zh:'Town Hall Square（市政廳廣場）、中世紀藥店（Europe\'s oldest）、Viru Gate。隨意走進小巷，處處驚喜。',en:'Town Hall Square, Medieval Pharmacy (Europe\'s oldest!), Viru Gate. Wander freely into alleys.',ko:'시청 광장, 중세 약국 (유럽 최고령!), Viru Gate. 골목 자유 탐방.'},
+       tags:[{l:{zh:'隨意漫遊',en:'Free Wander',ko:'자유 탐방'},c:'tv'}]},
+      {t:'12:30',cls:'f',e:'🥘',
+       title:{zh:'午餐',en:'Lunch',ko:'점심 식사'},
+       desc:{zh:'① Rataskaevu 16 — 一定要吃！塔林最受歡迎餐廳\n② Pegasus — 人氣氛圍餐廳',en:'① Rataskaevu 16 — A must! One of Tallinn\'s most beloved spots\n② Pegasus — Popular with great atmosphere',ko:'① Rataskaevu 16 — 꼭 먹어야! 탈린 최고 인기 레스토랑\n② Pegasus — 인기 있고 분위기 좋음'},
+       tags:[{l:{zh:'強力推薦',en:'Highly Rec.',ko:'강력 추천'},c:'tf'}]},
+      {t:'14:00',cls:'a',e:'🎨',
+       title:{zh:'Telliskivi Creative City ⭐ 創意城市區',en:'Telliskivi Creative City ⭐',ko:'Telliskivi 크리에이티브 시티 ⭐'},
+       desc:{zh:'塔林文青潮流基地！選物店、設計師品牌、咖啡廳、街頭藝術。旁邊還有 Balti Jaam 市場。',en:'Tallinn\'s hipster HQ! Concept stores, designer brands, cafés, street art. Balti Jaam Market is next door.',ko:'탈린 힙스터 성지! 편집숍, 디자이너 브랜드, 카페, 스트리트 아트. 옆에 Balti Jaam 시장도.'},
+       tags:[{l:{zh:'文青必去',en:'Hipster Hub',ko:'힙스터 성지'},c:'tv'},{l:{zh:'購物',en:'Shopping',ko:'쇼핑'},c:'ts'}]},
+      {t:'16:30',cls:'c',e:'☕',
+       title:{zh:'咖啡廳',en:'Coffee Break',ko:'카페 타임'},
+       desc:{zh:'① Fika ☕ — 北歐風格精品咖啡\n② Literaat — 書店咖啡廳，超有氣質\n③ Reval Café — 當地人最愛',en:'① Fika ☕ — Nordic specialty coffee\n② Literaat — Bookshop café, pure sophistication\n③ Reval Café — Locals\' favourite',ko:'① Fika ☕ — 북유럽 스페셜티 커피\n② Literaat — 서점 카페, 분위기 최고\n③ Reval Café — 현지인 최애'},
+       tags:[]},
+      {t:'17:30',cls:'a',e:'🌳',
+       title:{zh:'Kadriorg Park 卡德里奧格公園（加碼）',en:'Kadriorg Park (Bonus)',ko:'Kadriorg 공원 (추가)'},
+       desc:{zh:'彼得大帝為凱薩琳皇后所建的宮殿＋公園，散步超棒。距市中心約 15 分鐘（2 號電車）。',en:'Palace & park built by Peter the Great for Empress Catherine. ~15 min from center (Tram #2).',ko:'표트르 대제가 황후를 위해 지은 궁전 + 공원. 시내에서 약 15분 (2번 트램).'},
+       tags:[{l:{zh:'隱藏推薦',en:'Hidden Gem',ko:'숨은 추천'},c:'th'}]},
+      {t:'19:30',cls:'e',e:'🍷',
+       title:{zh:'晚餐',en:'Dinner',ko:'저녁 식사'},
+       desc:{zh:'① Lee Brasserie 🍷 — 精緻用餐體驗\n② NOA — 海景餐廳，景色超美\n③ Tuljak — 氛圍感最強',en:'① Lee Brasserie 🍷 — Refined dining experience\n② NOA — Sea view restaurant, stunning\n③ Tuljak — Best atmosphere in Tallinn',ko:'① Lee Brasserie 🍷 — 세련된 다이닝\n② NOA — 바다 전망 레스토랑, 절경\n③ Tuljak — 탈린 최고 분위기'},
+       tags:[{l:{zh:'特別晚餐',en:'Special Dinner',ko:'스페셜 디너'},c:'tv'}]}
+    ]
+  },
+  // ── D7 Apr 22 Ferry to Helsinki ──
+  {
+    date:{zh:'4/22 週二',en:'Apr 22 Tue',ko:'4/22 화'},
+    city:{zh:'塔林 → 赫爾辛基',en:'Tallinn → Helsinki',ko:'탈린 → 헬싱키'},
+    flag:'⛴️',
+    hotel:3,
+    theme:{zh:'搭渡輪前往芬蘭！',en:'Ferry to Finland!',ko:'페리 타고 핀란드로!'},
+    trans:{
+      icon:'⛴️',
+      line:{zh:'Eckerö Line 渡輪',en:'Eckerö Line Ferry',ko:'에케뢰 라인 페리'},
+      from:{zh:'塔林 Terminal A',en:'Tallinn Terminal A',ko:'탈린 Terminal A'},
+      depMap:'https://www.google.com/maps/search/?api=1&query=Tallinn+Ferry+Terminal+A+Sadama',
+      arrMap:'https://www.google.com/maps/search/?api=1&query=Helsinki+West+Harbour+Terminal+2+Lansiterminaali',
+      dep:'12:00',
+      to:{zh:'赫爾辛基 West Terminal T2',en:'Helsinki West Terminal T2',ko:'헬싱키 West Terminal T2'},
+      arr:'14:15',
+      note:{zh:'⚠️ 11:30 關閘，請早到！Sammy 1人',en:'⚠️ Gate closes 11:30 — arrive early! Sammy × 1',ko:'⚠️ 11:30 게이트 닫힘 — 일찍 도착! Sammy × 1'}
+    },
+    items:[
+      {t:'09:00',cls:'m',e:'🏰',
+       title:{zh:'最後的塔林晨光',en:'Last Tallinn Morning',ko:'탈린 마지막 아침'},
+       desc:{zh:'趁早在舊城走走，吸一口中世紀的早晨空氣。\n市政廳廣場買杏仁糖當手信！',en:'Stroll the Old Town one last time in the morning light.\nPick up marzipan at Town Hall Square!',ko:'마지막으로 구시가지를 아침 햇살 속에 산책.\n시청 광장에서 마지판 기념품 구매!'},
+       tags:[{l:{zh:'必買手信',en:'Must-Buy',ko:'필수 기념품'},c:'ts'}]},
+      {t:'11:00',cls:'e',e:'⚓',
+       title:{zh:'前往 Terminal A — Eckerö Line',en:'Head to Terminal A',ko:'Terminal A로 출발'},
+       desc:{zh:'步行或搭計程車前往塔林 Terminal A（約 10 分鐘）。\n⚠️ 11:30 關閘，務必提前到！',en:'Walk or taxi to Tallinn Terminal A (~10 min).\n⚠️ Gate closes 11:30 — must be there early!',ko:'탈린 Terminal A까지 도보 또는 택시 (약 10분).\n⚠️ 11:30 게이트 닫힘 — 꼭 일찍 도착!'},
+       tags:[{l:{zh:'重要提示',en:'Important',ko:'중요'},c:'tv'}]},
+      {t:'12:00',cls:'ts',e:'⛴️',
+       title:{zh:'渡輪出發 → 赫爾辛基',en:'Ferry Departs → Helsinki',ko:'페리 출발 → 헬싱키'},
+       desc:{zh:'Eckerö Line 渡輪，航程約 2 小時 15 分。\n船上有免稅店、餐廳，享受波羅的海海景！',en:'Eckerö Line ferry, ~2h15m crossing.\nDuty-free & restaurant on board. Enjoy Baltic Sea views!',ko:'에케뢰 라인 페리, 약 2시간 15분 항해.\n면세점과 레스토랑 있음. 발트해 경치 즐기기!'},
+       tags:[{l:{zh:'渡輪體驗',en:'Ferry Ride',ko:'페리 여행'},c:'h'}]},
+      {t:'14:15',cls:'e',e:'🇫🇮',
+       title:{zh:'抵達赫爾辛基 West Terminal T2',en:'Arrive Helsinki West Terminal T2',ko:'헬싱키 West Terminal T2 도착'},
+       desc:{zh:'抵達芬蘭！出關後可搭 14 號電車或叫計程車前往市中心。\nHostel Diana Park 入住：Uudenmaankatu 9。',en:'Welcome to Finland! Take Tram 14 or taxi to city center after customs.\nCheck in: Hostel Diana Park, Uudenmaankatu 9.',ko:'핀란드 도착! 세관 후 14번 트램 또는 택시로 시내 이동.\n체크인: Hostel Diana Park, Uudenmaankatu 9.'},
+       tags:[]},
+      {t:'17:00',cls:'m',e:'🌊',
+       title:{zh:'赫爾辛基市集廣場初探',en:'First Taste of Market Square',ko:'마켓 스퀘어 첫 방문'},
+       desc:{zh:'Kauppatori 市集廣場是赫爾辛基的心臟。\n試試芬蘭魚餅 Kalakukko、咖啡 + 肉桂捲！',en:'Kauppatori is the heart of Helsinki.\nTry Finnish fish cake Kalakukko, coffee + cinnamon roll!',ko:'Kauppatori는 헬싱키의 심장부.\n핀란드 피시케이크 Kalakukko, 커피 + 시나몬롤 시식!'},
+       tags:[{l:{zh:'必試美食',en:'Must Try',ko:'꼭 먹어봐야 할 음식'},c:'f'}]},
+      {t:'19:00',cls:'f',e:'🍽️',
+       title:{zh:'晚餐推薦',en:'Dinner',ko:'저녁 식사'},
+       desc:{zh:'① Ravintola Savotta — 傳統芬蘭菜\n② Story — 現代北歐料理\n③ Zetor — 農莊主題，實惠又有趣',en:'① Ravintola Savotta — Traditional Finnish cuisine\n② Story — Modern Nordic cooking\n③ Zetor — Farm-themed, affordable & fun',ko:'① Ravintola Savotta — 전통 핀란드 요리\n② Story — 모던 노르딕 요리\n③ Zetor — 농장 테마, 합리적 가격'},
+       tags:[]}
+    ]
+  },
+  // ── D8 Apr 23 Helsinki Day 1 ──
+  {
+    date:{zh:'4/23 週三',en:'Apr 23 Wed',ko:'4/23 수'},
+    city:{zh:'赫爾辛基',en:'Helsinki',ko:'헬싱키'},
+    flag:'🇫🇮',
+    hotel:3,
+    theme:{zh:'大教堂 · 島嶼要塞 · 設計區',en:'Cathedral · Sea Fortress · Design District',ko:'대성당 · 해상 요새 · 디자인 지구'},
+    trans:null,
+    items:[
+      {t:'09:00',cls:'f',e:'☕',
+       title:{zh:'芬蘭式早餐',en:'Finnish Breakfast',ko:'핀란드식 아침'},
+       desc:{zh:'咖啡 + 肉桂捲（Korvapuusti）是芬蘭國民早餐！\n推薦：Ekberg（1852年老店）或 Fazer Café。',en:'Coffee + cinnamon roll (Korvapuusti) — the Finnish national breakfast!\nRecommend: Ekberg (est.1852) or Fazer Cafe.',ko:'커피 + 시나몬롤 (Korvapuusti) — 핀란드 국민 아침!\n추천: Ekberg (1852년 설립) 또는 Fazer Cafe.'},
+       tags:[{l:{zh:'芬蘭必吃',en:'Finnish Must-Eat',ko:'핀란드 필수'},c:'f'}]},
+      {t:'10:00',cls:'m',e:'⛏️',
+       title:{zh:'岩石教堂 Temppeliaukio',en:'Temppeliaukio Rock Church',ko:'템펠리아우키오 암석 교회'},
+       desc:{zh:'直接鑿入岩石建造的圓形教堂，音響絕佳。\n赫爾辛基最獨特的建築！先從西北出發，之後往市中心走。',en:'A circular church carved into bedrock — incredible acoustics.\nStart northwest first, then walk toward city center.',ko:'암반을 직접 깎아 만든 원형 교회, 음향 탁월.\n서북쪽에서 먼저 시작, 이후 시내 방향으로 이동.'},
+       tags:[]},
+      {t:'11:30',cls:'m',e:'⛪',
+       title:{zh:'赫爾辛基大教堂 + 參議院廣場',en:'Helsinki Cathedral + Senate Square',ko:'헬싱키 대성당 + 원로원 광장'},
+       desc:{zh:'白色新古典主義大教堂，俯瞰整個廣場。\n從 Temppeliaukio 步行約 20 分鐘，或搭 2 號電車。',en:'White neoclassical cathedral overlooking the square.\n~20 min walk from Temppeliaukio, or take Tram 2.',ko:'광장을 내려다보는 흰색 신고전주의 대성당.\nTemppeliaukio에서 도보 약 20분, 또는 2번 트램.'},
+       tags:[]},
+      {t:'12:00',cls:'m',e:'🏝️',
+       title:{zh:'蘇歐門林納海上要塞（UNESCO）',en:'Suomenlinna Sea Fortress (UNESCO)',ko:'수오멘린나 해상 요새 (UNESCO)'},
+       desc:{zh:'從市集廣場搭渡輪（教堂步行 2 分鐘！），約 15 分鐘到 UNESCO 世界遺產。\n島上有博物館、砲台、咖啡館，非常適合半天探索。',en:'Ferry from Market Square (2 min walk from Cathedral!) — ~15 min to UNESCO World Heritage Site.\nMuseums, cannons, cafes — perfect for a half-day exploration.',ko:'마켓 스퀘어에서 페리 탑승 (대성당에서 도보 2분!), 약 15분. UNESCO 세계유산.\n박물관, 대포, 카페 — 반나절 탐험 완벽.'},
+       tags:[{l:{zh:'UNESCO遺產',en:'UNESCO Heritage',ko:'유네스코 유산'},c:'h'}]},
+      {t:'15:30',cls:'m',e:'🎨',
+       title:{zh:'設計區 Design District',en:'Design District Helsinki',ko:'헬싱키 디자인 지구'},
+       desc:{zh:'從渡輪碼頭步行可達！25 條街道，200+ 設計師店鋪、工作室和畫廊。\nMarimekko、Iittala 等品牌旗艦店就在附近！',en:'Walkable from the ferry terminal! 25 streets, 200+ designer shops, studios, galleries.\nMarimekko, Iittala flagship stores nearby!',ko:'페리 터미널에서 도보 접근! 25개 거리, 200개 이상의 디자이너 샵.\nMarimekko, Iittala 플래그십 스토어 인근!'},
+       tags:[{l:{zh:'購物好去處',en:'Shopping',ko:'쇼핑'},c:'ts'}]},
+      {t:'19:00',cls:'f',e:'🐟',
+       title:{zh:'晚餐：赫爾辛基海鮮',en:'Dinner: Helsinki Seafood',ko:'저녁: 헬싱키 해산물'},
+       desc:{zh:'① Ravintola Nokka — 海濱倉庫餐廳，芬蘭食材\n② Sea Horse — 1934年老店，波羅的海鯡魚\n③ Market Square 市集夜市小吃',en:'① Ravintola Nokka — Waterfront warehouse, Finnish ingredients\n② Sea Horse — Est.1934, Baltic herring classic\n③ Market Square evening food stalls',ko:'① Ravintola Nokka — 해안 창고 레스토랑, 핀란드 식재료\n② Sea Horse — 1934년 설립, 발트해 청어 클래식\n③ 마켓 스퀘어 저녁 노점'},
+       tags:[]}
+    ]
+  },
+  // ── D9 Apr 24 Helsinki Day 2 ──
+  {
+    date:{zh:'4/24 週四',en:'Apr 24 Thu',ko:'4/24 목'},
+    city:{zh:'赫爾辛基',en:'Helsinki',ko:'헬싱키'},
+    flag:'🇫🇮',
+    hotel:3,
+    theme:{zh:'芬蘭文化深度體驗',en:'Deep Dive into Finnish Culture',ko:'핀란드 문화 깊이 탐험'},
+    trans:null,
+    items:[
+      {t:'09:00',cls:'m',e:'🛒',
+       title:{zh:'Hakaniemi 市場',en:'Hakaniemi Market Hall',ko:'하카니에미 시장'},
+       desc:{zh:'赫爾辛基最在地的傳統市場！兩層樓，上層賣二手衣物、手工藝；下層賣新鮮食材。',en:'Helsinki most local traditional market! Two floors — upper: vintage & crafts; lower: fresh produce.',ko:'헬싱키에서 가장 로컬스러운 전통 시장! 2층 구조 — 위: 빈티지·공예; 아래: 신선 식재료.'},
+       tags:[]},
+      {t:'10:30',cls:'m',e:'🎭',
+       title:{zh:'Ateneum 芬蘭國家美術館',en:'Ateneum Art Museum',ko:'아테네움 미술관'},
+       desc:{zh:'芬蘭最大的美術館，收藏芬蘭經典繪畫。\n阿克塞利的卡勒瓦拉系列畫作必看！',en:'Finland largest art museum with classic Finnish paintings.\nAxeli Gallen-Kallela Kalevala series is unmissable!',ko:'핀란드 최대 미술관, 핀란드 클래식 회화 소장.\n악셀리 갈렌-칼렐라의 칼레발라 시리즈는 필수 관람!'},
+       tags:[{l:{zh:'文化必去',en:'Cultural Must',ko:'문화 필수'},c:'h'}]},
+      {t:'13:00',cls:'f',e:'🍜',
+       title:{zh:'午餐：卡利歐街區',en:'Lunch in Kallio District',ko:'칼리오 지구에서 점심'},
+       desc:{zh:'Kallio 是赫爾辛基最有活力的街區，有很多平價好吃的餐廳和咖啡館。',en:'Kallio is Helsinki most vibrant neighborhood — great affordable cafes and restaurants.',ko:'칼리오는 헬싱키에서 가장 활기찬 동네 — 저렴하고 맛있는 카페와 레스토랑이 가득.'},
+       tags:[]},
+      {t:'14:30',cls:'m',e:'🌿',
+       title:{zh:'Esplanadi 公園 + 中央火車站周邊',en:'Esplanadi Park + Central Station',ko:'에스플라나디 공원 + 중앙역 주변'},
+       desc:{zh:'赫爾辛基最美的林蔭大道公園，露天音樂會常見。\n旁邊有 Stockmann 百貨，芬蘭購物地標！',en:'Helsinki most beautiful boulevard park, often has live music.\nStockmann department store next door — Finnish shopping landmark!',ko:'헬싱키에서 가장 아름다운 가로수 공원, 야외 공연 자주 열림.\n옆에 Stockmann 백화점 — 핀란드 쇼핑 랜드마크!'},
+       tags:[{l:{zh:'購物',en:'Shopping',ko:'쇼핑'},c:'ts'}]},
+      {t:'16:00',cls:'m',e:'🧖',
+       title:{zh:'芬蘭桑拿體驗',en:'Finnish Sauna Experience',ko:'핀란드 사우나 체험'},
+       desc:{zh:'芬蘭人的靈魂！推薦 Loyly 桑拿（木製建築，海邊）或 Allas Sea Pool（海邊游泳池+桑拿）。\n提前網上預訂！',en:'The Finnish soul! Try Loyly sauna (wooden architecture, seaside) or Allas Sea Pool (outdoor pool+sauna).\nBook online in advance!',ko:'핀란드의 영혼! Loyly 사우나 (목조 건물, 해변) 또는 Allas Sea Pool (야외 풀+사우나) 추천.\n온라인 사전 예약 필수!'},
+       tags:[{l:{zh:'必體驗',en:'Must Experience',ko:'꼭 경험'},c:'h'}]},
+      {t:'19:30',cls:'f',e:'🍽️',
+       title:{zh:'晚餐推薦',en:'Dinner',ko:'저녁 식사'},
+       desc:{zh:'① Gaijin — 亞洲融合料理，氣氛超好\n② Base Camp — 漢堡+精釀，輕鬆休閒\n③ Ravintola Bulldog — 芬蘭風格 pub',en:'① Gaijin — Asian fusion, great atmosphere\n② Base Camp — Burgers + craft beer, relaxed\n③ Ravintola Bulldog — Finnish pub vibe',ko:'① Gaijin — 아시안 퓨전, 분위기 최고\n② Base Camp — 버거 + 수제 맥주, 편안한\n③ Ravintola Bulldog — 핀란드 펍 느낌'},
+       tags:[]}
+    ]
+  },
+  // ── D10 Apr 25 Nuuksio National Park ──
+  {
+    date:{zh:'4/25 週五',en:'Apr 25 Fri',ko:'4/25 금'},
+    city:{zh:'努克西奧國家公園',en:'Nuuksio National Park',ko:'누크시오 국립공원'},
+    flag:'🌲',
+    hotel:3,
+    theme:{zh:'一個人的森林秘境',en:'Solo Forest Escape',ko:'혼자만의 숲 속 비밀'},
+    trans:null,
+    items:[
+      {t:'08:30',cls:'e',e:'🚆',
+       title:{zh:'出發！赫爾辛基中央車站',en:'Depart from Helsinki Central Station',ko:'헬싱키 중앙역 출발'},
+       desc:{zh:'搭 P 或 U 線火車至 Espoo（約 25 分鐘）。\n然後轉搭 85 號公車至 Nuuksio 國家公園入口。',en:'Take P or U line train to Espoo (~25 min).\nThen Bus 85 to Nuuksio National Park entrance stop.',ko:'P 또는 U 선 열차로 에스포까지 (약 25분).\n그 다음 85번 버스로 누크시오 국립공원 입구 정류장.'},
+       tags:[]},
+      {t:'10:00',cls:'m',e:'🌲',
+       title:{zh:'努克西奧國家公園健行',en:'Hiking in Nuuksio',ko:'누크시오 하이킹'},
+       desc:{zh:'芬蘭最接近首都的國家公園，森林、湖泊、岩石地貌令人心曠神怡。\n推薦 Haukkalampi 路線（約 3-5 公里）或更長的 Pitkajärvi 路線。',en:'Finland national park closest to the capital — forests, lakes, rocky terrain.\nRecommend Haukkalampi trail (~3-5 km) or longer Pitkajärvi route.',ko:'수도에서 가장 가까운 핀란드 국립공원 — 숲, 호수, 암석 지형.\nHaukkalampi 트레일 (약 3-5km) 또는 더 긴 Pitkajärvi 코스 추천.'},
+       tags:[{l:{zh:'自然奇觀',en:'Nature',ko:'자연'},c:'h'}]},
+      {t:'12:30',cls:'f',e:'🥪',
+       title:{zh:'湖邊野餐',en:'Lakeside Picnic',ko:'호숫가 피크닉'},
+       desc:{zh:'帶上從便利商店買的三明治和熱咖啡，在湖邊享受寧靜午餐。\n芬蘭有萬人通行權，可以在任何地方野餐！',en:'Bring sandwiches and hot coffee from a convenience store — enjoy a peaceful lakeside lunch.\nFinland has Everyman Rights — you can picnic anywhere in nature!',ko:'편의점에서 산 샌드위치와 뜨거운 커피로 호숫가에서 조용한 점심.\n핀란드에는 만인의 권리 — 자연 어디서나 피크닉 가능!'},
+       tags:[{l:{zh:'小秘訣',en:'Tip',ko:'팁'},c:'tv'}]},
+      {t:'14:00',cls:'m',e:'🦅',
+       title:{zh:'繼續探索 · 尋找野生動物',en:'Explore Further · Wildlife Spotting',ko:'더 탐험 · 야생동물 발견'},
+       desc:{zh:'運氣好可能看到麋鹿、狐狸或各種鳥類。\n公園內也有可以游泳的湖泊（夏季開放），感受芬蘭人的夏日傳統！',en:'You might spot moose, foxes, or various birds if lucky.\nSwimmable lakes in the park (summer) — experience the Finnish summer tradition!',ko:'운이 좋으면 무스, 여우, 다양한 새를 볼 수도.\n공원 내 수영 가능한 호수 (여름), 핀란드의 여름 전통 체험!'},
+       tags:[]},
+      {t:'16:30',cls:'e',e:'🚌',
+       title:{zh:'返回赫爾辛基市區',en:'Return to Helsinki',ko:'헬싱키 시내로 귀환'},
+       desc:{zh:'搭 85 號公車回 Espoo 站，轉火車回赫爾辛基中央車站。',en:'Take Bus 85 back to Espoo station, then train back to Helsinki Central.',ko:'85번 버스로 에스포 역까지, 그 다음 열차로 헬싱키 중앙역 귀환.'},
+       tags:[]},
+      {t:'19:00',cls:'f',e:'🍕',
+       title:{zh:'輕鬆晚餐 — 犒勞自己！',en:'Relaxed Dinner — Treat Yourself!',ko:'편안한 저녁 — 자신에게 선물!'},
+       desc:{zh:'走了一整天的森林，好好吃頓飯！\n推薦 Pizzeria Baffi（赫爾辛基最佳披薩）或 Naughty BRGR 漢堡。',en:'After a full day in the forest, enjoy a good meal!\nPizzeria Baffi (Helsinki best pizza) or Naughty BRGR burgers.',ko:'하루 종일 숲을 걸었으니 맛있는 식사를!\nPizzeria Baffi (헬싱키 최고 피자) 또는 Naughty BRGR 버거.'},
+       tags:[]}
+    ]
+  },
+  // ── D11 Apr 26 Depart Helsinki ──
+  {
+    date:{zh:'4/26 週六',en:'Apr 26 Sat',ko:'4/26 토'},
+    city:{zh:'赫爾辛基 · 離開',en:'Helsinki · Departure',ko:'헬싱키 · 출국'},
+    flag:'✈️',
+    hotel:null,
+    theme:{zh:'再見，北歐！',en:'Farewell, Nordic!',ko:'안녕, 노르딕!'},
+    trans:null,
+    items:[
+      {t:'09:00',cls:'f',e:'☕',
+       title:{zh:'最後的芬蘭早餐',en:'Last Finnish Breakfast',ko:'마지막 핀란드 아침'},
+       desc:{zh:'再來一個肉桂捲吧！推薦附近的 Café Regatta（赫爾辛基最美老屋咖啡館）。',en:'One last cinnamon roll! Try Cafe Regatta nearby — Helsinki most beautiful cottage cafe.',ko:'마지막 시나몬롤! 근처 Cafe Regatta 추천 — 헬싱키 최고의 코티지 카페.'},
+       tags:[{l:{zh:'必吃',en:'Must-Eat',ko:'필수'},c:'f'}]},
+      {t:'10:30',cls:'m',e:'🛍️',
+       title:{zh:'最後購物 — 芬蘭手信',en:'Last Shopping — Finnish Gifts',ko:'마지막 쇼핑 — 핀란드 기념품'},
+       desc:{zh:'① Fazer 巧克力（芬蘭國民零食）\n② Marimekko 布袋或小物\n③ Karl Fazer 藍巧克力盒（最經典！）\n④ Iittala 玻璃製品',en:'① Fazer chocolate (Finnish national snack)\n② Marimekko tote or small items\n③ Karl Fazer blue chocolate box (most iconic!)\n④ Iittala glassware',ko:'① Fazer 초콜릿 (핀란드 국민 과자)\n② Marimekko 토트백 또는 소품\n③ Karl Fazer 블루 초콜릿 박스 (가장 아이코닉!)\n④ Iittala 유리 제품'},
+       tags:[{l:{zh:'芬蘭手信',en:'Finnish Gifts',ko:'핀란드 기념품'},c:'ts'}]},
+      {t:'12:00',cls:'e',e:'🚆',
+       title:{zh:'搭環城鐵路前往赫爾辛基機場（HEL）',en:'Ring Rail Line to Helsinki Airport (HEL)',ko:'링 레일 라인으로 헬싱키 공항 (HEL)'},
+       desc:{zh:'從赫爾辛基中央車站搭 I 或 P 線環城鐵路，約 30 分鐘直達機場。\n票價約 €4.1，全天高頻次，非常方便！',en:'From Helsinki Central, take I or P Ring Rail Line, ~30 min direct to airport.\nFare ~€4.10, frequent service all day — very convenient!',ko:'헬싱키 중앙역에서 I 또는 P 링 레일 라인, 약 30분 직행.\n요금 약 €4.10, 하루 종일 자주 다님 — 매우 편리!'},
+       tags:[{l:{zh:'實用貼士',en:'Tip',ko:'팁'},c:'tv'}]},
+      {t:'14:00+',cls:'e',e:'✈️',
+       title:{zh:'候機 · 再見北歐！',en:'Departures · Bye Nordic!',ko:'출발 · 노르딕 안녕!'},
+       desc:{zh:'帶著滿滿的回憶和手信，踏上歸途。\n期待下次再見，波羅的海三小國和芬蘭！',en:'Carry home wonderful memories and Finnish gifts.\nUntil we meet again, Baltic States and Finland!',ko:'아름다운 추억과 핀란드 기념품을 가득 안고 귀국.\n또 만나자, 발트3국과 핀란드!'},
+       tags:[]}
+    ]
+  }
+]
+
+
+// ─── FOOD & CAFÉ DATA ────────────────────────────────────────
+const FOOD = {
+  vilnius:[
+    {name:'Lokys',type:'r',e:'🦌',price:'€€',rating:4.4,
+     desc:{zh:'中世紀獵人主題餐廳，野味料理一絕！必點野豬肉、鹿肉。',en:'Medieval hunter-themed restaurant, famous for wild game. Must try wild boar & venison.',ko:'중세 사냥꾼 테마 레스토랑, 야생 게임 요리 최고! 멧돼지·사슴고기 필수.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Lokys+Restaurant+Vilnius'},
+    {name:'Džiaugsmas',type:'r',e:'🍽️',price:'€€',rating:4.5,
+     desc:{zh:'立陶宛現代料理，食材新鮮，氣氛溫馨。Užupis 文藝區必去。',en:'Modern Lithuanian cuisine, fresh ingredients, warm atmosphere. A must in Užupis district.',ko:'현대 리투아니아 요리, 신선한 식재료, 따뜻한 분위기. Užupis 필수.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Džiaugsmas+Vilnius'},
+    {name:'Caffè Vergnano',type:'c',e:'☕',price:'€',rating:4.3,
+     desc:{zh:'舊城最美義式咖啡廳，義大利品牌。拿鐵、卡布奇諾都超讚。',en:'Most beautiful Italian-style café in Old Town. Excellent lattes & cappuccinos.',ko:'구시가지에서 가장 아름다운 이탈리안 카페. 라떼·카푸치노 최고.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Caffè+Vergnano+Vilnius'},
+    {name:'Backstage Coffee',type:'c',e:'☕',price:'€',rating:4.6,
+     desc:{zh:'文青精品咖啡館，手沖咖啡一絕，安靜讀書的好地方。',en:'Hipster specialty coffee shop, excellent pour-overs, great spot to read quietly.',ko:'힙스터 스페셜티 커피숍, 핸드드립 최고, 조용히 독서하기 좋은 곳.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Backstage+Coffee+Vilnius'}
+  ],
+  riga:[
+    {name:'Lido',type:'r',e:'🥘',price:'€',rating:4.4,
+     desc:{zh:'拉脫維亞人氣自助餐！€5–8 吃飽，傳統家常菜超好吃。當地人天天來，絕對正宗。',en:'Latvian legendary buffet! €5–8 for a full meal, authentic home-style cooking. Locals eat here daily.',ko:'라트비아 전설의 뷔페! €5–8에 배부르게, 현지 가정식 최고. 현지인들이 매일 오는 곳.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Lido+Restaurant+Riga'},
+    {name:'Ferma',type:'r',res:true,e:'🌿',price:'€€',rating:4.6,
+     desc:{zh:'農場到餐桌，現代拉脫維亞料理。食材全部來自本地農場，超新鮮。',en:'Farm-to-table modern Latvian cuisine. All ingredients sourced from local farms.',ko:'팜-투-테이블 현대 라트비아 요리. 모든 식재료가 로컬 농장 직송.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Ferma+Restaurant+Riga'},
+    {name:'Rocket Bean Roastery',type:'c',e:'🚀',price:'€',rating:4.7,
+     desc:{zh:'波羅的海最出名精品咖啡！自家烘培，拿鐵藝術超美，必去！',en:'Most famous specialty coffee in the Baltics! Own roastery, stunning latte art. A must!',ko:'발트해에서 가장 유명한 스페셜티 커피! 자체 로스터리, 라떼 아트 환상적. 필수!'},
+     map:'https://www.google.com/maps/search/?api=1&query=Rocket+Bean+Roastery+Riga'},
+    {name:'Double Coffee',type:'c',e:'☕',price:'€',rating:4.1,
+     desc:{zh:'里加本地連鎖咖啡館，全市隨處可見，價格實惠，24 小時部分分店營業。',en:'Local Riga chain, found everywhere in the city, affordable, some branches open 24h.',ko:'리가 로컬 체인, 시내 어디서나 있음, 합리적 가격, 일부 지점 24시간 운영.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Double+Coffee+Riga'},
+    {name:'Kimchi',type:'r',e:'🇰🇷',price:'€€',rating:4.2,
+     desc:{zh:'里加韓式料理！石鍋拌飯、韓式炸雞、部隊鍋都有，主菜 €12–20。看到韓文菜單超親切～',en:'Korean food in Riga! Bibimbap, Korean fried chicken, army stew, mains €12–20. A taste of home for Michelle!',ko:'리가에서 한식! 비빔밥, 한국식 치킨, 부대찌개, 메인 €12–20. Michelle한테 반가운 맛!'},
+     map:'https://www.google.com/maps/search/?api=1&query=Korean+Restaurant+Riga'}
+  ],
+  tallinn:[
+    {name:'Rataskaevu 16',type:'r',res:true,e:'⭐',price:'€€',rating:4.6,
+     desc:{zh:'塔林最受歡迎的餐廳之一！豬頸肉、黑麥麵包、愛沙尼亞傳統料理。必訂！',en:'One of Tallinn most popular restaurants! Pork neck, rye bread, Estonian classics. Book ahead!',ko:'탈린에서 가장 인기있는 레스토랑 중 하나! 돼지 목살, 호밀빵, 에스토니아 전통 요리. 예약 필수!'},
+     map:'https://www.google.com/maps/search/?api=1&query=Rataskaevu+16+Tallinn'},
+    {name:'F-Hoone',type:'r',e:'🏭',price:'€€',rating:4.4,
+     desc:{zh:'工業風改建倉庫，塔林最有氣氛的平價餐廳！創意愛沙尼亞料理，主菜 €10–18，年輕人最愛。',en:'Industrial warehouse conversion, most atmospheric budget spot in Tallinn! Creative Estonian food, mains €10–18.',ko:'산업 창고 개조, 탈린에서 가장 분위기 있는 저렴한 식당! 창의적 에스토니아 음식, 메인 €10–18.'},
+     map:'https://www.google.com/maps/search/?api=1&query=F-Hoone+Tallinn'},
+    {name:'Fika',type:'c',e:'☕',price:'€',rating:4.5,
+     desc:{zh:'北歐風格精品咖啡館，裝潢超美。肉桂捲 + 單品咖啡的完美組合。',en:'Nordic-style specialty coffee shop, gorgeous interior. Cinnamon roll + single origin coffee.',ko:'노르딕 스타일 스페셜티 커피숍, 아름다운 인테리어. 시나몬롤 + 싱글 오리진 커피.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Fika+Coffee+Tallinn'},
+    {name:'Kohvik Must',type:'c',e:'🖤',price:'€',rating:4.5,
+     desc:{zh:'小巷裡的神秘全黑咖啡館，氛圍感超強。愛沙尼亞文青最愛聚集地。',en:'Mysterious all-black café hidden in a lane. The ultimate hipster hangout in Tallinn.',ko:'골목 속 신비로운 올블랙 카페. 탈린 힙스터들의 최애 아지트.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Kohvik+Must+Tallinn'},
+    {name:'Reval Café',type:'c',e:'☕',price:'€',rating:4.2,
+     desc:{zh:'當地人最愛，親切實惠。全市多家分店，早餐套餐超值。',en:'Locals favorite, cozy and affordable. Multiple locations citywide, great breakfast sets.',ko:'현지인 최애, 아늑하고 합리적. 시내 여러 지점, 조식 세트 최고.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Reval+Café+Tallinn'},
+    {name:'Bun & Burger',type:'r',e:'🥢',price:'€',rating:4.3,
+     desc:{zh:'塔林亞洲融合快餐！韓式炸雞漢堡、日式照燒，€8–14，份量很大，舊城近。',en:'Tallinn Asian fusion bites! Korean fried chicken burgers, teriyaki, €8–14, generous portions, near Old Town.',ko:'탈린 아시안 퓨전 패스트푸드! 한국식 프라이드 치킨 버거, 데리야끼, €8–14, 양 많음.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Asian+fusion+restaurant+Tallinn+Old+Town'},
+    {name:'Jinju',type:'r',e:'🇰🇷',price:'€€',rating:4.3,
+     desc:{zh:'塔林韓式餐廳！正宗韓國家常菜，泡菜鍋、石鍋飯、韓式烤肉，主菜 €13–22。',en:'Korean restaurant in Tallinn! Authentic home-style Korean food — kimchi stew, bibimbap, BBQ, mains €13–22.',ko:'탈린 한식당! 정통 가정식 한국 음식 — 김치찌개, 비빔밥, 한국식 BBQ, 메인 €13–22.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Korean+restaurant+Tallinn'}
+  ],
+  helsinki:[
+    {name:'Zetor',type:'r',e:'🚜',price:'€€',rating:4.1,
+     desc:{zh:'拖拉機主題芬蘭酒館！超有趣，不造作。芬蘭家常料理，主菜 €12–20，啤酒搭配超棒。',en:'Tractor-themed Finnish pub — super fun, zero pretense! Finnish comfort food, mains €12–20, great beer.',ko:'트랙터 테마 핀란드 펍 — 엄청 재미있고 격식 없음! 핀란드 가정식, 메인 €12–20, 맥주 최고.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Zetor+Restaurant+Helsinki'},
+    {name:'Sea Horse',type:'r',res:true,e:'🐟',price:'€€',rating:4.3,
+     desc:{zh:'1934 年老字號！赫爾辛基人的靈魂餐廳。波羅的海鯡魚料理，懷舊氛圍。',en:'Est. 1934! Helsinki soul restaurant. Baltic herring dishes, nostalgic atmosphere.',ko:'1934년 설립! 헬싱키의 소울 레스토랑. 발트해 청어 요리, 복고풍 분위기.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Sea+Horse+Restaurant+Helsinki'},
+    {name:'Café Regatta',type:'c',e:'🏡',price:'€',rating:4.6,
+     desc:{zh:'1887 年的木造小屋咖啡館，湖邊最浪漫！芬蘭肉桂捲 + 熱可可，冬夏都好拍。',en:'1887 wooden cottage café by the lake — most romantic in Helsinki! Finnish cinnamon roll + hot cocoa.',ko:'1887년 목조 오두막 카페, 호숫가 최고 낭만! 핀란드 시나몬롤 + 핫코코아.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Café+Regatta+Helsinki'},
+    {name:'Ekberg',type:'c',e:'☕',price:'€€',rating:4.4,
+     desc:{zh:'1852 年赫爾辛基最老字號咖啡館！肉桂捲、丹麥酥是招牌，必吃。',en:'Helsinki oldest café est. 1852! Cinnamon rolls & Danish pastries are the signature must-haves.',ko:'헬싱키 가장 오래된 카페 1852년 설립! 시나몬롤·덴마크 페이스트리가 시그니처.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Ekberg+Cafe+Helsinki'},
+    {name:'Fazer Café',type:'c',e:'🍫',price:'€€',rating:4.5,
+     desc:{zh:'芬蘭百年巧克力品牌旗艦咖啡廳。Karl Fazer 藍巧克力必買，咖啡配甜點超棒。',en:'Flagship café of Finland century-old chocolate brand. Karl Fazer blue chocolate is a must-buy.',ko:'핀란드 100년 초콜릿 브랜드 플래그십 카페. Karl Fazer 블루 초콜릿은 필수 구매.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Fazer+Café+Helsinki'},
+    {name:'Gaijin',type:'r',e:'🥢',price:'€€',res:true,rating:4.5,
+     desc:{zh:'赫爾辛基最熱門的亞洲融合料理！日韓中混搭，餃子、炸雞、拉麵，主菜 €15–25，氛圍超好。',en:'Helsinki hottest Asian fusion! Japanese-Korean-Chinese mashup — dumplings, fried chicken, ramen, mains €15–25.',ko:'헬싱키에서 가장 인기있는 아시안 퓨전! 일한중 믹스 — 만두, 프라이드 치킨, 라면, 메인 €15–25.'},
+     map:'https://www.google.com/maps/search/?api=1&query=Gaijin+Restaurant+Helsinki'},
+    {name:'Korea House',type:'r',e:'🇰🇷',price:'€€',rating:4.3,
+     desc:{zh:'赫爾辛基正宗韓國餐廳！部隊鍋、韓式烤肉、拌飯，主菜 €15–22。Michelle 在這找到家鄉味！',en:'Authentic Korean in Helsinki! Army stew, Korean BBQ, bibimbap, mains €15–22. Michelle will feel right at home!',ko:'헬싱키 정통 한식당! 부대찌개, 한국식 BBQ, 비빔밥, 메인 €15–22. Michelle 집밥 느낌!'},
+     map:'https://www.google.com/maps/search/?api=1&query=Korean+restaurant+Helsinki'},
+    {name:'Bao Bao Taipei',type:'r',e:'🇹🇼',price:'€€',rating:4.4,
+     desc:{zh:'台灣刈包！赫爾辛基的台灣小吃，刈包、滷肉飯、珍珠奶茶，主菜 €12–18，Sammy 看到必哭。',en:'Taiwanese gua bao in Helsinki! Gua bao, braised pork rice, bubble tea, mains €12–18. Sammy will be so happy!',ko:'헬싱키의 대만 음식! 과바오, 루러우판, 버블티, 메인 €12–18. Sammy 완전 반길 것!'},
+     map:'https://www.google.com/maps/search/?api=1&query=Taiwanese+restaurant+Helsinki'}
+  ]
+};
+
+// ─── TIPS DATA ────────────────────────────────────────────────
+const TIPS = {
+  currency:[
+    {l:{zh:'貨幣',en:'Currency',ko:'화폔'},r:{zh:'歐元 € （四國全部，含芬蘭）',en:'Euro € (all 4 countries incl. Finland)',ko:'유로 € (핀란드 포함 4국 모두)'}},
+    {l:{zh:'ATM',en:'ATM',ko:'ATM'},r:{zh:'到處都有，Visa/Mastercard 通用',en:'Widely available, Visa/Mastercard accepted',ko:'어디서나 사용 가능, Visa/Mastercard'}},
+    {l:{zh:'消費水平',en:'Cost Level',ko:'물가 수준'},r:{zh:'波羅的海三國 < 北歐，CP 值高',en:'Baltic < Nordic prices, great value',ko:'발트해 < 북유럽 물가, 가성비 좋음'}}
+  ],
+  weather:[
+    {l:{zh:'🇱🇹 維爾紐斯 4/16–17',en:'🇱🇹 Vilnius Apr 16–17',ko:'🇱🇹 빌뉴스 4/16–17'},r:{zh:'🌤 11–16°C，多雲有陽光，早晚涼',en:'🌤 11–16°C, partly cloudy & sunny, cool mornings',ko:'🌤 11–16°C, 구름 약간, 아침저녁 쌀쌀'}},
+    {l:{zh:'🇱🇻 里加 4/18–19',en:'🇱🇻 Riga Apr 18–19',ko:'🇱🇻 리가 4/18–19'},r:{zh:'🌥 9–14°C，多雲偶陣雨，帶傘',en:'🌥 9–14°C, cloudy with chance of rain, bring umbrella',ko:'🌥 9–14°C, 구름 많고 간간이 비, 우산 지참'}},
+    {l:{zh:'🇪🇪 塔林 4/20–21',en:'🇪🇪 Tallinn Apr 20–21',ko:'🇪🇪 탈린 4/20–21'},r:{zh:'⛅ 7–13°C，海風涼，多穿一層',en:'⛅ 7–13°C, sea breeze, wear an extra layer',ko:'⛅ 7–13°C, 해풍 쌀쌀, 한 겹 더 입기'}},
+    {l:{zh:'🇫🇮 赫爾辛基 4/22–26',en:'🇫🇮 Helsinki Apr 22–26',ko:'🇫🇮 헬싱키 4/22–26'},r:{zh:'🌨 4–10°C，比波羅的海冷 5°C，厚外套必備',en:'🌨 4–10°C, 5°C colder than Baltics, warm coat essential',ko:'🌨 4–10°C, 발트해보다 5°C 추워, 두꺼운 코트 필수'}},
+    {l:{zh:'☀️ 日照時數',en:'☀️ Daylight',ko:'☀️ 일조 시간'},r:{zh:'約 14–15 小時，傍晚 8–9 點天還亮',en:'~14–15 hrs, still bright till 8–9 PM',ko:'약 14–15시간, 저녁 8–9시까지 밝음'}},
+    {l:{zh:'🌧 降雨機率',en:'🌧 Rain Chance',ko:'🌧 강수 확률'},r:{zh:'4 月常有陣雨，建議攜帶輕便雨衣或折疊傘',en:'April showers common, bring a light raincoat or foldable umbrella',ko:'4월에 자주 소나기, 가벼운 우비 또는 접이식 우산 지참'}},
+    {l:{zh:'👗 穿搭建議',en:'👗 What to Wear',ko:'👗 옷차림 추천'},r:{zh:'洋蔥式穿法：薄毛衣 + 防風外套 + 防水外套（赫爾辛基加厚）',en:'Layers: thin sweater + windbreaker + waterproof jacket (add wool for Helsinki)',ko:'레이어링: 얇은 스웨터 + 방풍 재킷 + 방수 재킷 (헬싱키는 울 추가)'}}
+  ],
+  transport:[
+    {l:{zh:'維爾紐斯市內',en:'Vilnius City',ko:'빌뉴스 시내'},r:{zh:'舊城步行即可，計程車用 Bolt',en:'Old Town walkable, use Bolt app for taxis',ko:'구시가지 도보 가능, 택시는 Bolt 앱'}},
+    {l:{zh:'里加市內',en:'Riga City',ko:'리가 시내'},r:{zh:'步行＋電車，計程車用 Bolt',en:'Walk + trams, Bolt for taxis',ko:'도보 + 트램, 택시는 Bolt 앱'}},
+    {l:{zh:'塔林市內',en:'Tallinn City',ko:'탈린 시내'},r:{zh:'舊城步行，2號電車到 Kadriorg',en:'Old Town walkable, Tram #2 to Kadriorg',ko:'구시가지 도보, 2번 트램으로 Kadriorg'}},
+    {l:{zh:'赫爾辛基市內',en:'Helsinki City',ko:'헬싱키 시내'},r:{zh:'電車網絡完善，HSL App 購票',en:'Extensive tram network, buy via HSL app',ko:'광범위한 트램망, HSL 앱으로 티켓 구매'}},
+    {l:{zh:'赫爾辛基機場',en:'HEL Airport',ko:'헬싱키 공항'},r:{zh:'環城鐵路 I/P 線，約 30 分鐘，€4.1',en:'Ring Rail Line I/P, ~30 min, €4.10',ko:'링 레일 I/P 선, 약 30분, €4.10'}},
+    {l:{zh:'計程車 App',en:'Taxi App',ko:'택시 앱'},r:{zh:'Bolt（四國均可用）',en:'Bolt (works in all 4 countries)',ko:'Bolt (4국 모두 사용 가능)'}}
+  ],
+  emergency:[
+    {l:{zh:'歐洲緊急',en:'EU Emergency',ko:'유럽 긴급'},r:'112'},
+    {l:{zh:'台灣 AIT',en:'Taiwan AIT',ko:'대만 AIT'},r:{zh:'+1-202-895-1800',en:'+1-202-895-1800',ko:'+1-202-895-1800'}},
+    {l:{zh:'旅遊保險',en:'Travel Insurance',ko:'여행 보험'},r:{zh:'出發前務必投保',en:'Purchase before departure',ko:'출발 전 반드시 가입'}}
+  ],
+  misc:[
+    {l:{zh:'語言',en:'Language',ko:'언어'},r:{zh:'四國英文通用，問路無障礙',en:'English widely spoken in all 4 countries',ko:'4국 모두 영어 소통 가능'}},
+    {l:{zh:'芬蘭語',en:'Finnish',ko:'핀란드어'},r:{zh:'芬蘭語較複雜，但服務業全說英文',en:'Finnish is complex, but service staff all speak English',ko:'핀란드어는 복잡하지만 서비스업 직원 모두 영어 가능'}},
+    {l:{zh:'桑拿文化',en:'Sauna Culture',ko:'사우나 문화'},r:{zh:'芬蘭靈魂！全國有 300 萬座桑拿',en:'Finnish soul! 3 million saunas nationwide',ko:'핀란드의 영혼! 전국에 300만 개의 사우나'}},
+    {l:{zh:'SIM 卡',en:'SIM Card',ko:'유심'},r:{zh:'機場可買歐盟漫遊卡，或用 eSIM',en:'Buy EU roaming SIM at airport, or use eSIM',ko:'공항에서 EU 로밍 유심 구매, 또는 eSIM 사용'}},
+    {l:{zh:'插座',en:'Plug Type',ko:'콘센트'},r:{zh:'歐洲二孔圓腳（Type C/F）',en:'European 2-pin round (Type C/F)',ko:'유럽 2핀 원형 (Type C/F)'}},
+    {l:{zh:'小費文化',en:'Tipping',ko:'팁 문화'},r:{zh:'餐廳一般給 10%，非強制',en:'~10% at restaurants, not mandatory',ko:'레스토랑에서 약 10%, 필수는 아님'}},
+    {l:{zh:'萬人通行權',en:"Everyman's Rights",ko:'만인의 권리'},r:{zh:'芬蘭可在任何自然地野餐、健行',en:'In Finland you can hike & picnic anywhere in nature',ko:'핀란드에서는 자연 어디서나 하이킹·피크닉 가능'}}
+  ],
+  airport:[
+    {l:{zh:'🇱🇹 維爾紐斯機場 VNO',en:'🇱🇹 Vilnius Airport VNO',ko:'🇱🇹 빌뉴스 공항 VNO'},r:{zh:'市區距離約 7 公里',en:'~7 km from city center',ko:'시내에서 약 7km'}},
+    {l:{zh:'公車 1 號',en:'Bus No. 1',ko:'1번 버스'},r:{zh:'約 30 分鐘 · €1（最省錢！）',en:'~30 min · €1 (cheapest!)',ko:'약 30분 · €1 (가장 저렴!)'}},
+    {l:{zh:'計程車 / Bolt',en:'Taxi / Bolt',ko:'택시 / Bolt'},r:{zh:'約 15–20 分鐘 · €12–18',en:'~15–20 min · €12–18',ko:'약 15–20분 · €12–18'}},
+    {l:{zh:'🇱🇻 里加機場 RIX',en:'🇱🇻 Riga Airport RIX',ko:'🇱🇻 리가 공항 RIX'},r:{zh:'市區距離約 10 公里',en:'~10 km from city center',ko:'시내에서 약 10km'}},
+    {l:{zh:'電車 22 號',en:'Tram No. 22',ko:'22번 트램'},r:{zh:'約 30 分鐘 · €1.15（到市中心）',en:'~30 min · €1.15 (to city center)',ko:'약 30분 · €1.15 (시내까지)'}},
+    {l:{zh:'計程車 / Bolt',en:'Taxi / Bolt',ko:'택시 / Bolt'},r:{zh:'約 20 分鐘 · €15–22',en:'~20 min · €15–22',ko:'약 20분 · €15–22'}},
+    {l:{zh:'🇪🇪 塔林機場 TLL',en:'🇪🇪 Tallinn Airport TLL',ko:'🇪🇪 탈린 공항 TLL'},r:{zh:'市區距離約 4 公里',en:'~4 km from city center',ko:'시내에서 약 4km'}},
+    {l:{zh:'電車 4 號',en:'Tram No. 4',ko:'4번 트램'},r:{zh:'約 15 分鐘 · €1.50（最方便！）',en:'~15 min · €1.50 (most convenient!)',ko:'약 15분 · €1.50 (가장 편리!)'}},
+    {l:{zh:'計程車 / Bolt',en:'Taxi / Bolt',ko:'택시 / Bolt'},r:{zh:'約 10 分鐘 · €8–12',en:'~10 min · €8–12',ko:'약 10분 · €8–12'}},
+    {l:{zh:'🇫🇮 赫爾辛基機場 HEL',en:'🇫🇮 Helsinki Airport HEL',ko:'🇫🇮 헬싱키 공항 HEL'},r:{zh:'市區距離約 18 公里',en:'~18 km from city center',ko:'시내에서 약 18km'}},
+    {l:{zh:'環城鐵路 I/P 線',en:'Ring Rail I or P Line',ko:'링 레일 I/P 선'},r:{zh:'約 30 分鐘 · €4.10（推薦！24h 班次密集）',en:'~30 min · €4.10 (recommended! 24h, frequent)',ko:'약 30분 · €4.10 (추천! 24시간, 자주 다님)'}},
+    {l:{zh:'計程車 / Bolt',en:'Taxi / Bolt',ko:'택시 / Bolt'},r:{zh:'約 30–40 分鐘 · €40–55（尖峰時段更貴）',en:'~30–40 min · €40–55 (more in rush hour)',ko:'약 30–40분 · €40–55 (피크 시간대 더 비쌈)'}}
+  ],
+  cafe:[
+    {l:{zh:'🇱🇹 維爾紐斯',en:'🇱🇹 Vilnius',ko:'🇱🇹 빌뉴스'},r:{zh:'Caffè Vergnano — 舊城最美義式咖啡廳',en:'Caffè Vergnano — gorgeous Italian café in Old Town',ko:'Caffè Vergnano — 구시가지 최고의 이탈리안 카페'}},
+    {l:{zh:'🇱🇹 維爾紐斯',en:'🇱🇹 Vilnius',ko:'🇱🇹 빌뉴스'},r:{zh:'Backstage Coffee — 文青必去精品咖啡',en:'Backstage Coffee — specialty coffee for hipsters',ko:'Backstage Coffee — 힙스터를 위한 스페셜티 커피'}},
+    {l:{zh:'🇱🇻 里加',en:'🇱🇻 Riga',ko:'🇱🇻 리가'},r:{zh:'Rocket Bean Roastery 🚀 — 波羅的海最出名精品咖啡！',en:'Rocket Bean Roastery 🚀 — most famous specialty coffee in Baltic!',ko:'Rocket Bean Roastery 🚀 — 발트해에서 가장 유명한 스페셜티 커피!'}},
+    {l:{zh:'🇱🇻 里加',en:'🇱🇻 Riga',ko:'🇱🇻 리가'},r:{zh:'Double Coffee — 里加本地連鎖，隨處可見',en:'Double Coffee — local Riga chain, everywhere',ko:'Double Coffee — 리가 로컬 체인, 어디서나'}},
+    {l:{zh:'🇪🇪 塔林',en:'🇪🇪 Tallinn',ko:'🇪🇪 탈린'},r:{zh:'Fika ☕ — 北歐風格精品咖啡，超美裝潢',en:'Fika ☕ — Nordic specialty coffee, gorgeous interior',ko:'Fika ☕ — 노르딕 스타일 스페셜티 커피, 아름다운 인테리어'}},
+    {l:{zh:'🇪🇪 塔林',en:'🇪🇪 Tallinn',ko:'🇪🇪 탈린'},r:{zh:'Reval Café — 當地人最愛，親切實惠',en:'Reval Café — locals\'s favorite, cozy & affordable',ko:'Reval Café — 현지인 최애, 아늑하고 합리적'}},
+    {l:{zh:'🇪🇪 塔林',en:'🇪🇪 Tallinn',ko:'🇪🇪 탈린'},r:{zh:'Kohvik Must — 小巷裡的神秘黑色咖啡館',en:'Kohvik Must — mysterious black café hidden in a lane',ko:'Kohvik Must — 골목 속 신비로운 블랙 카페'}},
+    {l:{zh:'🇫🇮 赫爾辛基',en:'🇫🇮 Helsinki',ko:'🇫🇮 헬싱키'},r:{zh:'Café Regatta — 1887年木屋，湖邊超浪漫！',en:'Café Regatta — 1887 wooden cottage by the lake, so romantic!',ko:'Café Regatta — 1887년 목조 오두막, 호숫가 낭만 최고!'}},
+    {l:{zh:'🇫🇮 赫爾辛基',en:'🇫🇮 Helsinki',ko:'🇫🇮 헬싱키'},r:{zh:'Ekberg — 1852年超老字號，肉桂捲必吃！',en:'Ekberg — est.1852, the cinnamon roll is a must!',ko:'Ekberg — 1852년 설립, 시나몬롤은 필수!'}},
+    {l:{zh:'🇫🇮 赫爾辛基',en:'🇫🇮 Helsinki',ko:'🇫🇮 헬싱키'},r:{zh:'Fazer Café — 芬蘭百年巧克力品牌旗艦咖啡廳',en:'Fazer Café — flagship café of Finland\'s century-old chocolate brand',ko:'Fazer Café — 핀란드 100년 초콜릿 브랜드 플래그십 카페'}},
+    {l:{zh:'☕ 芬蘭咖啡文化',en:'☕ Finnish Coffee Culture',ko:'☕ 핀란드 커피 문화'},r:{zh:'芬蘭人均咖啡消費量全球第一！到處都有好咖啡',en:'Finland has the world\'s highest per capita coffee consumption!',ko:'핀란드는 세계 1위 1인당 커피 소비국!'}}
+  ],
+  souvenir:[
+    {l:{zh:'🇱🇹 維爾紐斯必買',en:'🇱🇹 Vilnius Must-Buy',ko:'🇱🇹 빌뉴스 필수 쇼핑'},r:{zh:'琥珀飾品（波羅的海特產，全球 90% 產自這裡！）',en:'Amber jewelry (90% of world amber comes from Baltic region!)',ko:'호박 장신구 (세계 호박의 90%가 발트해산!)'}},
+    {l:{zh:'🇱🇹 維爾紐斯',en:'🇱🇹 Vilnius',ko:'🇱🇹 빌뉴스'},r:{zh:'立陶宛亞麻布製品、Užupis 共和國護照（紀念印章）',en:'Lithuanian linen goods, Užupis Republic passport stamp (souvenir)',ko:'리투아니아 아마포 제품, Užupis 공화국 여권 스탬프 (기념품)'}},
+    {l:{zh:'🇱🇻 里加必買',en:'🇱🇻 Riga Must-Buy',ko:'🇱🇻 리가 필수 쇼핑'},r:{zh:'Black Balsam 黑香膏（拉脫維亞傳統草藥酒，必帶！）',en:'Riga Black Balsam (traditional herbal liqueur, must bring home!)',ko:'리가 블랙 발삼 (전통 허브 리큐어, 꼭 사야!'}},
+    {l:{zh:'🇱🇻 里加',en:'🇱🇻 Riga',ko:'🇱🇻 리가'},r:{zh:'手工陶器、中央市場新鮮食品伴手禮',en:'Handmade ceramics, fresh local products from Central Market',ko:'수제 도자기, 센트럴 마켓 신선 식품 선물'}},
+    {l:{zh:'🇪🇪 塔林必買',en:'🇪🇪 Tallinn Must-Buy',ko:'🇪🇪 탈린 필수 쇼핱'},r:{zh:'Kalev 巧克力（愛沙尼亞國民品牌，超受歡迎！）',en:'Kalev chocolate (beloved Estonian brand, super popular!)',ko:'Kalev 초콜릿 (에스토니아 국민 브랜드, 엄청 인기!)'}},
+    {l:{zh:'🇪🇪 塔林',en:'🇪🇪 Tallinn',ko:'🇪🇪 탈린'},r:{zh:'Vana Tallinn 利口酒、愛沙尼亞編織羊毛手套',en:'Vana Tallinn liqueur, Estonian hand-knit woolen mittens',ko:'바나 탈린 리큐어, 에스토니아 수제 모직 장갑'}},
+    {l:{zh:'🇫🇮 赫爾辛基必買',en:'🇫🇮 Helsinki Must-Buy',ko:'🇫🇮 헬싱키 필수 쇼핑'},r:{zh:'Fazer 藍巧克力（芬蘭魂！必買必帶）',en:'Fazer Blue chocolate (Finnish soul! Must buy & bring home)',ko:'파제르 블루 초콜릿 (핀란드의 영혼! 필수 구매)'}},
+    {l:{zh:'🇫🇮 赫爾辛基',en:'🇫🇮 Helsinki',ko:'🇫🇮 헬싱키'},r:{zh:'Marimekko 印花布品、Iittala 玻璃器皿、慕敏公仔',en:'Marimekko prints, Iittala glassware, Moomin figurines',ko:'마리메코 프린트, 이탈라 유리제품, 무민 피규어'}},
+    {l:{zh:'🇫🇮 赫爾辛基',en:'🇫🇮 Helsinki',ko:'🇫🇮 헬싱키'},r:{zh:'Stockmann 百貨（赫爾辛基最大！設計紀念品一次買齊）',en:'Stockmann dept store (Helsinki largest! All design souvenirs in one place)',ko:'스톡만 백화점 (헬싱키 최대! 디자인 기념품 한 곳에서)'}},
+    {l:{zh:'💡 購物提示',en:'💡 Shopping Tips',ko:'💡 쇼핑 팁'},r:{zh:'琥珀 → 維爾紐斯 / 黑香膏 → 里加 / 巧克力 → 塔林 & 赫爾辛基',en:'Amber → Vilnius / Black Balsam → Riga / Chocolates → Tallinn & Helsinki',ko:'호박 → 빌뉴스 / 블랙 발삼 → 리가 / 초콜릿 → 탈린 & 헬싱키'}}
+  ]
+};
+
+// ─── UI LABELS ───────────────────────────────────────────────
+const UI = {
+  itinerary:{zh:'行程',en:'Itinerary',ko:'일정'},
+  hotels:{zh:'住宿',en:'Hotels',ko:'숙소'},
+  tips:{zh:'小貼士',en:'Tips',ko:'팁'},
+  day:{zh:'天',en:'D',ko:'일'},
+  confirmed:{zh:'✅ 已確認預訂',en:'✅ Confirmed Booking',ko:'✅ 예약 확정'},
+  pending:{zh:'⚠️ 尚未預訂',en:'⚠️ Not Yet Booked',ko:'⚠️ 아직 예약 안 됨'},
+  tonight:{zh:'🌙 今晚入住',en:'🌙 Tonight\'s Stay',ko:'🌙 오늘 밤 숙소'},
+  addr:{zh:'地址',en:'Address',ko:'주소'},
+  room:{zh:'房型',en:'Room',ko:'객실'},
+  ci:{zh:'入住',en:'Check-in',ko:'체크인'},
+  co:{zh:'退房',en:'Checkout',ko:'체크아웃'},
+  booking:{zh:'訂單號',en:'Booking',ko:'예약 번호'},
+  includes:{zh:'包含',en:'Includes',ko:'포함'},
+  note:{zh:'備注',en:'Note',ko:'메모'},
+  currency:{zh:'💶 貨幣',en:'💶 Currency',ko:'💶 화폐'},
+  weather:{zh:'🌤️ 天氣',en:'🌤️ Weather',ko:'🌤️ 날씨'},
+  transport:{zh:'🚌 市內交通',en:'🚌 City Transport',ko:'🚌 시내 교통'},
+  emergency:{zh:'🆘 緊急聯絡',en:'🆘 Emergency',ko:'🆘 긴급 연락'},
+  misc:{zh:'ℹ️ 實用資訊',en:'ℹ️ Useful Info',ko:'ℹ️ 유용한 정보'},
+  food:{zh:'美食',en:'Food',ko:'음식'},
+  cafe_tab:{zh:'咖啡廳',en:'Cafés',ko:'카페'},
+  restaurants:{zh:'🍽️ 餐廳推薦',en:'🍽️ Restaurants',ko:'🍽️ 레스토랑'},
+  cafes:{zh:'☕ 咖啡廳',en:'☕ Cafés',ko:'☕ 카페'},
+  price:{zh:'價位',en:'Price',ko:'가격'},
+  airport:{zh:'✈️ 機場交通',en:'✈️ Airport Transport',ko:'✈️ 공항 교통'},
+  cafe:{zh:'☕ 咖啡廳推薦',en:'☕ Café Guide',ko:'☕ 카페 가이드'},
+  journeyTitle:{zh:'波羅的海 × 赫爾辛基之旅',en:'Baltic States & Helsinki',ko:'발트 3국 & 헬싱키'},
+  journeyDates:{zh:'2026年 4月16日 – 4月26日 · 11天10夜',en:'April 16–26, 2026 · 11 Days 10 Nights',ko:'2026년 4월 16일–26일 · 11일 10박'},
+  allTransport:{zh:'🚆 交通總覽',en:'🚆 All Transport',ko:'🚆 교통 총정리'},
+  trainTicket:{zh:'🚂 火車票 — 維爾紐斯→里加',en:'🚂 Train — Vilnius→Riga',ko:'🚂 기차 — 빌뉴스→리가'},
+  busTicket:{zh:'🚌 巴士票 — 里加→塔林',en:'🚌 Bus — Riga→Tallinn',ko:'🚌 버스 — 리가→탈린'},
+};
+
+// ─── RENDER FUNCTIONS ────────────────────────────────────────
+
+function renderDayTabs(){
+  const c = document.getElementById('dayTabs');
+  c.innerHTML = DAYS.map((d,i)=>`
+    <button class="dt${i===day?' on':''}" onclick="setDay(${i})">
+      <span class="dt-n">${t(UI.day)}${i+1}</span>
+      <span class="dt-c">${d.flag}</span>
+    </button>`).join('');
+}
+
+function renderDay(){
+  const d = DAYS[day];
+  let html = `<div class="day-c">`;
+  // City banner
+  html += `<div class="cb">
+    <div class="cb-flag">${d.flag}</div>
+    <div>
+      <div class="cb-name">${t(d.city)}</div>
+      <div class="cb-date">${t(d.date)}</div>
+    </div>
+    <div class="cb-theme">${t(d.theme)}</div>
+  </div>`;
+  // Transport card
+  if(d.trans){
+    const tr = d.trans;
+    const mapLbl = lang==='ko'?'지도':lang==='en'?'Map':'地圖';
+    const depLbl = lang==='ko'?'출발역':lang==='en'?'Departure':'出發站';
+    const arrLbl = lang==='ko'?'도착역':lang==='en'?'Arrival':'到達站';
+    html += `<div class="tc">
+      <div class="tc-top">
+        <div class="tc-emoji">${tr.e||tr.icon}</div>
+        <div class="tc-route">${t(tr.route||tr.line)}</div>
+        <div class="tc-time">${tr.time||((tr.dep||'')+(tr.arr?' → '+tr.arr:''))}</div>
+      </div>
+      <div class="tc-detail">${t(tr.det||tr.note)}</div>
+      ${tr.warn?`<div class="tc-warn">${t(tr.warn)}</div>`:''}
+      ${(tr.depMap||tr.arrMap)?`<div class="tc-maps">
+        ${tr.depMap?`<a href="${tr.depMap}" target="_blank" class="tc-map-btn">📍 ${depLbl}</a>`:''}
+        ${tr.arrMap?`<a href="${tr.arrMap}" target="_blank" class="tc-map-btn">📍 ${arrLbl}</a>`:''}
+      </div>`:''}
+    </div>`;
+  }
+  // Tonight's stay
+  if(d.hotel !== null){
+    const h = HOTELS[d.hotel];
+    const hName = typeof h.name==='object'?t(h.name):h.name;
+    html += `<a href="${h.mapUrl}" target="_blank" class="ns ns-link"><span>🌙</span><span class="ns-t">${t(UI.tonight)}：${hName}</span><span class="ns-arr">📍</span></a>`;
+  }
+  // Schedule
+  html += `<div class="sc"><div class="tl">`;
+  d.items.forEach(item=>{
+    const tagHtml = item.tags.map(tg=>`<span class="tag ${tg.c}">${t(tg.l)}</span>`).join('');
+    const mapQ = encodeURIComponent(t(item.title)+' '+t(d.city));
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQ}`;
+    const mapLabel = lang==='ko'?'지도 보기':lang==='en'?'View Map':'查看地圖';
+    html += `<div class="ti">
+      <div class="td ${item.cls}">${item.e}</div>
+      <div class="ac">
+        <div class="ac-time">${item.t}</div>
+        <div class="ac-title">${t(item.title)}</div>
+        <div class="ac-desc">${t(item.desc)}</div>
+        ${tagHtml?`<div class="tags">${tagHtml}</div>`:''}
+        <a href="${mapUrl}" target="_blank" class="map-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>${mapLabel}</a>
+      </div>
+    </div>`;
+  });
+  html += `</div></div></div>`;
+  document.getElementById('dayContent').innerHTML = html;
+}
+
+function renderHotels(){
+  let html = `
+  <div class="hero">
+    <div class="hero-title">${t(UI.journeyTitle)}</div>
+    <div class="hero-dates">${t(UI.journeyDates)}</div>
+    <div class="jflags">
+      <span>🇱🇹</span><span class="jarr">→</span>
+      <span>🇱🇻</span><span class="jarr">→</span>
+      <span>🇪🇪</span><span class="jarr">→</span>
+      <span>🇫🇮</span>
+    </div>
+    <div class="cbar">
+      <div class="cbi"><span style="font-size:20px">🇱🇹</span><span class="cbi-name">${lang==='ko'?'빌뉴스':lang==='en'?'Vilnius':'維爾紐斯'}</span><span class="cbi-n">4/16–18</span></div>
+      <div class="cbi"><span style="font-size:20px">🇱🇻</span><span class="cbi-name">${lang==='ko'?'리가':lang==='en'?'Riga':'里加'}</span><span class="cbi-n">4/18–20</span></div>
+      <div class="cbi"><span style="font-size:20px">🇪🇪</span><span class="cbi-name">${lang==='ko'?'탈린':lang==='en'?'Tallinn':'塔林'}</span><span class="cbi-n">4/20–22</span></div>
+      <div class="cbi"><span style="font-size:20px">🇫🇮</span><span class="cbi-name">${lang==='ko'?'헬싱키':lang==='en'?'Helsinki':'赫爾辛基'}</span><span class="cbi-n">4/22–26</span></div>
+    </div>
+  </div>`;
+
+  // Transport summary
+  html += `<div class="tr-sum">
+    <div class="tr-hd"><span style="font-size:20px">🎫</span><span class="tr-ttl">${t(UI.allTransport)}</span></div>
+    <div class="tr-item">
+      <div class="tr-left"><div class="tr-emo">🚂</div><div class="tr-date">4/18</div></div>
+      <div class="tr-info">
+        <div class="tr-route">${t(UI.trainTicket)}</div>
+        <div class="tr-detail">${lang==='ko'?'LTG Link 889/890 · 2호 객차 · Sammy 좌석90 / Michelle 좌석79':lang==='en'?'LTG Link 889/890 · Coach 2 · Sammy Seat 90 / Michelle Seat 79':'LTG Link 889/890 · 2號車廂 · Sammy 座90 / Michelle 座79'}</div>
+        <div class="tr-time-badge">07:03 → 11:34</div>
+      </div>
+    </div>
+    <div class="tr-item">
+      <div class="tr-left"><div class="tr-emo">🚌</div><div class="tr-date">4/20</div></div>
+      <div class="tr-info">
+        <div class="tr-route">${t(UI.busTicket)}</div>
+        <div class="tr-detail">${lang==='ko'?'Lux Express 14번 · 1번 플랫폼 · Sammy 좌석5 / Michelle 좌석6':lang==='en'?'Lux Express Line 14 · Platform 1 · Sammy Seat 5 / Michelle Seat 6':'Lux Express 14號 · 月台1 · Sammy 座5 / Michelle 座6'}</div>
+        <div class="tr-time-badge">15:00 → 19:35</div>
+      </div>
+    </div>
+    <div class="tr-item">
+      <div class="tr-left"><div class="tr-emo">⛴️</div><div class="tr-date">4/22</div></div>
+      <div class="tr-info">
+        <div class="tr-route">${lang==='ko'?'탈린 → 헬싱키 (페리)':lang==='en'?'Tallinn → Helsinki (Ferry)':'塔林 → 赫爾辛基（渡輪）'}</div>
+        <div class="tr-detail">${lang==='ko'?'Eckerö Line · Terminal A · Sammy × 1 · ⚠️ 11:30 게이트 닫힘':lang==='en'?'Eckerö Line · Terminal A · Sammy × 1 · ⚠️ Gate closes 11:30':'Eckerö Line · Terminal A · Sammy 1人 · ⚠️ 11:30 關閘'}</div>
+        <div class="tr-time-badge">12:00 → 14:15</div>
+      </div>
+    </div>
+  </div>`;
+
+  // Hotel cards
+  HOTELS.forEach(h=>{
+    const nm = typeof h.name==='object'?t(h.name):h.name;
+    const bk = typeof h.booking==='object'?t(h.booking):h.booking;
+    html += `<div class="hc">
+      <div class="hc-hd">
+        <div class="hc-ico">🏨</div>
+        <div><div class="hc-name">${nm}</div><div class="hc-nights">${t(h.nights)}</div></div>
+      </div>
+      <div class="hc-body">
+        <div class="hr"><span class="hr-ico">📍</span><span class="hr-lbl">${t(UI.addr)}</span><span class="hr-val">${typeof h.addr==='object'?t(h.addr):h.addr}</span></div>
+        <div class="hr"><span class="hr-ico">🛏️</span><span class="hr-lbl">${t(UI.room)}</span><span class="hr-val">${t(h.room)}</span></div>
+        <div class="hr"><span class="hr-ico">⏰</span><span class="hr-lbl">${t(UI.ci)}</span><span class="hr-val">${h.ci} &nbsp;·&nbsp; ${t(UI.co)} ${h.co}</span></div>
+        <div class="hr"><span class="hr-ico">🔖</span><span class="hr-lbl">${t(UI.booking)}</span><span class="hr-val">${bk}</span></div>
+        <div class="hr"><span class="hr-ico">✅</span><span class="hr-lbl">${t(UI.includes)}</span><span class="hr-val">${t(h.incl)}</span></div>
+        <div class="hr"><span class="hr-ico">💬</span><span class="hr-lbl">${t(UI.note)}</span><span class="hr-val">${t(h.note)}</span></div>
+        ${h.ok?`<div class="confirmed-badge">${t(UI.confirmed)}</div>`:`<div class="pending-badge">${t(UI.pending)}</div>`}
+        <a href="${h.mapUrl}" target="_blank" class="map-btn" style="margin-top:10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>${lang==='ko'?'지도에서 보기':lang==='en'?'View on Map':'在地圖查看'}</a>
+      </div>
+    </div>`;
+  });
+  document.getElementById('hotelsContent').innerHTML = html;
+}
+
+function renderTips(){
+  const sections = [
+    {key:'currency',label:UI.currency,data:TIPS.currency},
+    {key:'weather',label:UI.weather,data:TIPS.weather},
+    {key:'transport',label:UI.transport,data:TIPS.transport},
+    {key:'misc',label:UI.misc,data:TIPS.misc},
+    {key:'airport',label:UI.airport,data:TIPS.airport},
+    {key:'souvenir',label:{zh:'🎁 紀念品推薦',en:'🎁 Souvenirs',ko:'🎁 기념품 추천'},data:TIPS.souvenir},
+    {key:'emergency',label:UI.emergency,data:TIPS.emergency},
+  ];
+  let html = '';
+  sections.forEach(s=>{
+    html += `<div class="ts-sec">
+      <div class="ts-hd"><span class="ts-ico">${t(s.label).split(' ')[0]}</span><span class="ts-ttl">${t(s.label).substring(t(s.label).indexOf(' ')+1)}</span></div>
+      <div class="ts-bd">`;
+    s.data.forEach(row=>{
+      html += `<div class="trow"><span class="trow-l">${t(row.l)}</span><span class="trow-r">${t(row.r)}</span></div>`;
+    });
+    html += `</div></div>`;
+  });
+  document.getElementById('tipsContent').innerHTML = html;
+}
+
+// ─── STATE FUNCTIONS ─────────────────────────────────────────
+
+function setLang(l){
+  lang = l;
+  document.querySelectorAll('.lb').forEach(b=>{
+    b.classList.toggle('on', b.textContent.trim()===(l==='zh'?'中':l==='en'?'EN':'한'));
+  });
+  renderAll();
+}
+
+function setDay(i){
+  day = i;
+  renderDayTabs();
+  renderDay();
+}
+
+function setPage(p){
+  page = p;
+  document.querySelectorAll('.pg').forEach(el=>el.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('nb-'+p).classList.add('on');
+  if(p==='ht') renderHotels();
+  if(p==='tp') renderTips();
+  if(p==='fd') renderFood();
+}
+
+
+function renderFood(){
+  const cities = [
+    {key:'vilnius', flag:'🇱🇹', name:{zh:'維爾紐斯',en:'Vilnius',ko:'빌뉴스'}},
+    {key:'riga',    flag:'🇱🇻', name:{zh:'里加',en:'Riga',ko:'리가'}},
+    {key:'tallinn', flag:'🇪🇪', name:{zh:'塔林',en:'Tallinn',ko:'탈린'}},
+    {key:'helsinki',flag:'🇫🇮', name:{zh:'赫爾辛基',en:'Helsinki',ko:'헬싱키'}}
+  ];
+  const typeLabel = {r:{zh:'餐廳',en:'Restaurant',ko:'레스토랑'}, c:{zh:'咖啡廳',en:'Café',ko:'카페'}};
+  const typeCls   = {r:'tag tv', c:'tag h'};
+  const mapLabel  = lang==='ko'?'지도':lang==='en'?'Map':'地圖';
+  let html = `<div class="pg-inner">
+    <div class="ph"><div class="ph-t">${lang==='ko'?'음식 & 카페':lang==='en'?'Food & Cafés':'美食 & 咖啡廳'}</div>
+    <div class="ph-s">${lang==='ko'?'도시별 추천':lang==='en'?'Picks by City':'各城市推薦'}</div></div>`;
+  cities.forEach(city=>{
+    const items = FOOD[city.key];
+    html += `<div class="fd-city">
+      <div class="fd-city-hd">${city.flag} ${t(city.name)}</div>`;
+    items.forEach(item=>{
+      html += `<div class="fd-card">
+        <div class="fd-top">
+          <span class="fd-e">${item.e}</span>
+          <div class="fd-info">
+            <div class="fd-name">${item.name}</div>
+            <div class="fd-meta">
+              <span class="tag ${typeCls[item.type]}">${typeLabel[item.type][lang]||typeLabel[item.type].zh}</span>
+              <span class="fd-price">${item.price}</span>
+              ${item.rating?`<span class="fd-rating">⭐ ${item.rating}</span>`:''}
+              ${item.res?`<span class="fd-res">${lang==='ko'?'📅 예약 필수':lang==='en'?'📅 Reserve ahead':'📅 需提前訂位'}</span>`:''}
+            </div>
+          </div>
+          <a href="${item.map}" target="_blank" class="fd-map-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            ${mapLabel}
+          </a>
+        </div>
+        <div class="fd-desc">${t(item.desc)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div>`;
+  document.getElementById('foodContent').innerHTML = html;
+}
+
+function renderAll(){
+  renderDayTabs();
+  renderDay();
+  if(page==='ht') renderHotels();
+  if(page==='tp') renderTips();
+  if(page==='fd') renderFood();
+  // Update nav labels
+  document.getElementById('nb-it-lbl').textContent = t(UI.itinerary);
+  document.getElementById('nb-ht-lbl').textContent = t(UI.hotels);
+  document.getElementById('nb-tp-lbl').textContent = t(UI.tips);
+  document.getElementById('nb-fd-lbl').textContent = t(UI.food);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────
+renderAll();
+</script>
+</body>
+</html>
